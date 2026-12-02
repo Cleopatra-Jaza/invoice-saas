@@ -5,7 +5,13 @@ import InvoiceForm from "../InvoiceForm";
 import { createInvoice } from "../actions";
 import { getMonthlyInvoiceCount, FREE_INVOICE_LIMIT } from "@/lib/plan";
 
-export default async function NewInvoicePage({ params }: { params: { orgSlug: string } }) {
+export default async function NewInvoicePage({
+  params,
+  searchParams,
+}: {
+  params: { orgSlug: string };
+  searchParams: { prefill?: string };
+}) {
   const { organizationId, organization } = await requireOrg(params.orgSlug);
   const [clients, projects] = await Promise.all([
     prisma.client.findMany({
@@ -19,6 +25,45 @@ export default async function NewInvoicePage({ params }: { params: { orgSlug: st
       orderBy: { name: "asc" },
     }),
   ]);
+
+  let initialValues:
+    | {
+        clientId: string;
+        items: { description: string; quantity: number; unitPrice: number }[];
+      }
+    | undefined;
+
+  if (searchParams.prefill) {
+    try {
+      const parsed = JSON.parse(searchParams.prefill) as {
+        clientText?: string;
+        description?: string;
+        amount?: number;
+      };
+      const clientText = (parsed.clientText ?? "").trim().toLowerCase();
+      const description = (parsed.description ?? "").trim();
+      const amount =
+        typeof parsed.amount === "number" && Number.isFinite(parsed.amount) ? parsed.amount : 0;
+
+      if (description || amount) {
+        const matched = clientText
+          ? clients.find((c) => c.name.toLowerCase() === clientText) ??
+            clients.find(
+              (c) =>
+                c.name.toLowerCase().includes(clientText) ||
+                clientText.includes(c.name.toLowerCase())
+            )
+          : undefined;
+
+        initialValues = {
+          clientId: matched?.id ?? clients[0]?.id ?? "",
+          items: [{ description: description || "Invoice", quantity: 1, unitPrice: amount }],
+        };
+      }
+    } catch {
+      // Ignore malformed prefill payloads and fall back to an empty form.
+    }
+  }
 
   const monthlyUsed =
     organization.plan === "FREE"
@@ -47,6 +92,7 @@ export default async function NewInvoicePage({ params }: { params: { orgSlug: st
         clients={clients}
         projects={projects}
         action={action}
+        initialValues={initialValues}
         submitLabel="Create invoice"
       />
     </div>
