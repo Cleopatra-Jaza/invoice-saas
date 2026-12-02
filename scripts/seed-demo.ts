@@ -74,7 +74,7 @@ async function main() {
     }),
   ]);
 
-  const [website, retainer] = await Promise.all([
+const [website, retainer, cloud] = await Promise.all([
     prisma.project.create({
       data: {
         organizationId: org.id,
@@ -88,6 +88,14 @@ async function main() {
         organizationId: org.id,
         clientId: brightside.id,
         name: "Monthly Retainer",
+        status: ProjectStatus.ACTIVE,
+      },
+    }),
+    prisma.project.create({
+      data: {
+        organizationId: org.id,
+        clientId: northwind.id,
+        name: "Cloud Migration",
         status: ProjectStatus.ACTIVE,
       },
     }),
@@ -115,9 +123,9 @@ async function main() {
       dueDate: monthsAgo(5),
       sentAt: monthsAgo(5),
       paidAt: monthsAgo(5),
-      items: [
-        { description: "Design discovery", quantity: 10, unitPrice: 80 },
-        { description: "Wireframes", quantity: 5, unitPrice: 90 },
+items: [
+        { description: "UI/UX Design System & Prototyping", quantity: 10, unitPrice: 80 },
+        { description: "Full-Stack Web Application Development", quantity: 5, unitPrice: 90 },
       ],
     },
     {
@@ -129,20 +137,20 @@ async function main() {
       dueDate: monthsAgo(4),
       sentAt: monthsAgo(4),
       paidAt: monthsAgo(4),
-      items: [{ description: "Retainer - month 1", quantity: 1, unitPrice: 1200 }],
+      items: [{ description: "Cloud Infrastructure & Stripe Integration", quantity: 1, unitPrice: 1200 }],
     },
     {
       number: "INV-0003",
       status: InvoiceStatus.PAID,
-      clientId: northwind.id,
-      projectId: null,
+clientId: northwind.id,
+      projectId: cloud.id,
       issueDate: monthsAgo(3),
       dueDate: monthsAgo(3),
       sentAt: monthsAgo(3),
       paidAt: monthsAgo(3),
       items: [
-        { description: "Consulting hours", quantity: 8, unitPrice: 95 },
-        { description: "Report preparation", quantity: 2, unitPrice: 150 },
+        { description: "Cloud Infrastructure & Stripe Integration", quantity: 8, unitPrice: 95 },
+        { description: "Technical Discovery & Architecture Review", quantity: 2, unitPrice: 150 },
       ],
     },
     {
@@ -154,7 +162,7 @@ async function main() {
       dueDate: monthsAgo(2),
       sentAt: monthsAgo(2),
       paidAt: monthsAgo(2),
-      items: [{ description: "Frontend implementation", quantity: 20, unitPrice: 85 }],
+      items: [{ description: "Full-Stack Web Application Development", quantity: 20, unitPrice: 85 }],
     },
     {
       number: "INV-0005",
@@ -165,20 +173,20 @@ async function main() {
       dueDate: monthsAgo(1),
       sentAt: monthsAgo(1),
       paidAt: monthsAgo(1),
-      items: [{ description: "Retainer - month 2", quantity: 1, unitPrice: 1200 }],
+      items: [{ description: "UI/UX Design System & Prototyping", quantity: 1, unitPrice: 1200 }],
     },
     {
       number: "INV-0006",
       status: InvoiceStatus.SENT,
-      clientId: northwind.id,
-      projectId: null,
+clientId: northwind.id,
+      projectId: cloud.id,
       issueDate: new Date(),
       dueDate: new Date(Date.now() + 14 * 24 * 60 * 60 * 1000),
       sentAt: new Date(),
       paidAt: null,
       items: [
-        { description: "Strategy workshop", quantity: 1, unitPrice: 900 },
-        { description: "Follow-up support", quantity: 3, unitPrice: 75 },
+        { description: "Product Strategy & Roadmap Workshop", quantity: 1, unitPrice: 900 },
+        { description: "Cloud Infrastructure & Stripe Integration", quantity: 3, unitPrice: 75 },
       ],
     },
     {
@@ -190,7 +198,7 @@ async function main() {
       dueDate: new Date(Date.now() - 10 * 24 * 60 * 60 * 1000),
       sentAt: monthsAgo(2),
       paidAt: null,
-      items: [{ description: "QA and fixes", quantity: 12, unitPrice: 70 }],
+      items: [{ description: "Quality Assurance & Performance Tuning", quantity: 12, unitPrice: 70 }],
     },
     {
       number: "INV-0008",
@@ -201,7 +209,7 @@ async function main() {
       dueDate: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000),
       sentAt: null,
       paidAt: null,
-      items: [{ description: "Retainer - month 3 (draft)", quantity: 1, unitPrice: 1200 }],
+      items: [{ description: "Monthly Design Retainer", quantity: 1, unitPrice: 1200 }],
     },
   ];
 
