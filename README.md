@@ -8,6 +8,7 @@
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Neon-4169E1?logo=postgresql&logoColor=white)](https://neon.tech)
 [![Stripe](https://img.shields.io/badge/Stripe-Checkout%20%2B%20Webhooks-635BFF?logo=stripe&logoColor=white)](https://stripe.com)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3-06B6D4?logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
+[![CI](https://github.com/Cleopatra-Jaza/invoice-saas/actions/workflows/ci.yml/badge.svg)](https://github.com/Cleopatra-Jaza/invoice-saas/actions/workflows/ci.yml)
 
 **Live demo:** https://invoice-saas-one-lyart.vercel.app/
 
@@ -64,6 +65,12 @@ The demo workspace is **pre-seeded** and is a `PRO` organization, so it has no i
       <sub><b>PDF invoice</b> — generated document, downloadable and attached to email.</sub>
     </td>
   </tr>
+  <tr>
+    <td width="100%" valign="top">
+      <a href="docs/screenshots/07-Ctrl%20%2B%20K.png"><img src="docs/screenshots/07-Ctrl%20%2B%20K.png" alt="Command palette opened with Ctrl or Command K" width="420" /></a>
+      <sub><b>Command palette</b> — press Ctrl/⌘ K to search clients, invoices, and pages.</sub>
+    </td>
+  </tr>
 </table>
 
 ---
@@ -115,8 +122,9 @@ The demo workspace is **pre-seeded** and is a `PRO` organization, so it has no i
 | PDF generation | `@react-pdf/renderer` (pdfkit) |
 | Email | Nodemailer over SMTP |
 | Validation | Zod |
+| Testing | Vitest (unit tests for invoice math & RBAC permissions) |
 | Hosting | Vercel + Neon Postgres |
-| Quality gates | `tsc --noEmit`, ESLint, production `next build` |
+| Quality gates | GitHub Actions CI (`tsc --noEmit`, ESLint, Vitest, production `next build`) |
 
 ---
 
@@ -269,7 +277,6 @@ Copy the printed signing secret into `STRIPE_WEBHOOK_SECRET` and restart the dev
 - **Organization slug rename** with redirects from the previous slug.
 - **Postgres row-level security** so tenant isolation is enforced by the database as well as the application.
 - **Background jobs / cron** for overdue transitions, payment reminders, and email retries.
-- **Automated tests** — unit tests for totals and permission helpers, plus integration tests for tenant isolation and webhook idempotency.
 - **Rate limiting** on auth, public invoice, and checkout endpoints.
 - **Audit log** for destructive actions and billing changes.
 
