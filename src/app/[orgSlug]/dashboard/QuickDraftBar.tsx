@@ -41,7 +41,11 @@ export default function QuickDraftBar({ orgSlug }: { orgSlug: string }) {
     event.preventDefault();
     const draft = parseDraft(value);
     const params = new URLSearchParams();
-    params.set("prefill", JSON.stringify(draft));
+    if (draft.clientText) params.set("client", draft.clientText);
+    if (draft.description) params.set("desc", draft.description);
+    if (typeof draft.amount === "number" && Number.isFinite(draft.amount)) {
+      params.set("amount", String(draft.amount));
+    }
     router.push(`/${orgSlug}/invoices/new?${params.toString()}`);
   }
 
