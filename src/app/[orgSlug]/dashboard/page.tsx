@@ -81,7 +81,7 @@ function KpiCard({
         <div>
           <p className="text-sm font-medium text-slate-600">{label}</p>
           <p className="mt-2 text-2xl font-semibold tabular-nums text-slate-900">
-            <AnimatedCounter value={value} format={(n) => formatMoney(n, currency)} />
+            <AnimatedCounter value={value} currency={currency} />
           </p>
         </div>
         <span className={`flex h-10 w-10 items-center justify-center rounded-lg ${tint}`}>

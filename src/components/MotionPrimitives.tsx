@@ -6,11 +6,13 @@ import { useEffect, useRef, useState } from "react";
 
 export function AnimatedCounter({
   value,
-  format,
+  currency,
+  decimals = 2,
   duration = 0.9,
 }: {
   value: number;
-  format?: (value: number) => string;
+  currency?: string;
+  decimals?: number;
   duration?: number;
 }) {
   const [display, setDisplay] = useState(0);
@@ -26,8 +28,13 @@ export function AnimatedCounter({
     return () => controls.stop();
   }, [value, duration]);
 
-  if (format) return <>{format(display)}</>;
-  return <>{Math.round(display).toLocaleString()}</>;
+  const formatted = new Intl.NumberFormat("en-GB", {
+    ...(currency
+      ? { style: "currency", currency }
+      : { minimumFractionDigits: decimals, maximumFractionDigits: decimals }),
+  }).format(display);
+
+  return <>{formatted}</>;
 }
 
 export function FadeInStagger({
