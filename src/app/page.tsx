@@ -1,4 +1,5 @@
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import {
   Building2,
   CreditCard,
@@ -10,6 +11,13 @@ import {
 } from "lucide-react";
 import BrandMark from "@/components/BrandMark";
 import { FadeInItem, FadeInStagger } from "@/components/MotionPrimitives";
+
+const Hero3DScene = dynamic(() => import("@/components/landing/Hero3DScene"), {
+  ssr: false,
+  loading: () => (
+    <div className="h-full w-full animate-pulse rounded-2xl bg-gradient-to-br from-indigo-100 via-violet-100 to-slate-100" />
+  ),
+});
 
 const FEATURES = [
   {
@@ -120,6 +128,10 @@ export default function Home() {
               </div>
             </FadeInItem>
           </FadeInStagger>
+
+          <div className="relative mx-auto mt-14 h-64 w-full max-w-3xl sm:h-80">
+            <Hero3DScene />
+          </div>
 
           <div className="mx-auto mt-14 max-w-4xl text-left">
             <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xl">
