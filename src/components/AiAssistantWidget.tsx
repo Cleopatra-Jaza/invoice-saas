@@ -8,18 +8,24 @@ type ChatMessage = { role: "user" | "assistant"; content: string };
 
 const STARTERS = [
   "Summarize overdue invoices",
-  "Draft a payment reminder email",
-  "Show revenue breakdown",
+  "Draft payment reminder email",
+  "Revenue breakdown",
 ];
 
-export default function AiAssistantWidget({ orgSlug }: { orgSlug: string }) {
+export default function AiAssistantWidget({
+  orgSlug,
+  orgName,
+}: {
+  orgSlug: string;
+  orgName: string;
+}) {
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const [messages, setMessages] = useState<ChatMessage[]>([
     {
       role: "assistant",
-      content: "Hi! I'm InvoiceFlow AI. Ask me about revenue, overdue invoices, or draft a reminder.",
+      content: `Hi! I'm InvoiceFlow AI for ${orgName}. Ask me about revenue, overdue invoices, or draft a reminder.`,
     },
   ]);
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -60,7 +66,7 @@ export default function AiAssistantWidget({ orgSlug }: { orgSlug: string }) {
   }
 
   return (
-    <div className="fixed bottom-4 right-4 z-40 flex flex-col items-end gap-3">
+    <>
       <AnimatePresence>
         {open ? (
           <motion.div
@@ -68,7 +74,7 @@ export default function AiAssistantWidget({ orgSlug }: { orgSlug: string }) {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 24, scale: 0.96 }}
             transition={{ duration: 0.22, ease: "easeOut" }}
-            className="flex h-[32rem] w-80 flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl sm:w-96"
+            className="fixed bottom-20 right-6 z-50 flex h-[32rem] w-80 flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl sm:w-96"
             role="dialog"
             aria-label="InvoiceFlow AI"
           >
@@ -81,7 +87,7 @@ export default function AiAssistantWidget({ orgSlug }: { orgSlug: string }) {
                   <p className="text-sm font-semibold text-slate-900">InvoiceFlow AI</p>
                   <p className="flex items-center gap-1 text-xs text-slate-500">
                     <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-                    Online
+                    Workspace Copilot
                   </p>
                 </div>
               </div>
@@ -142,7 +148,7 @@ export default function AiAssistantWidget({ orgSlug }: { orgSlug: string }) {
               <input
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
-                placeholder="Ask InvoiceFlow AI..."
+                placeholder={`Ask about ${orgName}...`}
                 className="h-10 flex-1 rounded-lg border border-slate-300 px-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-400 focus:outline-none"
                 aria-label="Message InvoiceFlow AI"
               />
@@ -164,11 +170,12 @@ export default function AiAssistantWidget({ orgSlug }: { orgSlug: string }) {
         onClick={() => setOpen((v) => !v)}
         whileHover={{ scale: 1.05 }}
         whileTap={{ scale: 0.95 }}
-        className="flex h-14 w-14 items-center justify-center rounded-full bg-indigo-600 text-white shadow-lg transition hover:bg-indigo-700"
+        className="fixed bottom-6 right-6 z-50 flex items-center gap-2 rounded-full bg-indigo-600 px-4 py-3 text-white shadow-lg transition hover:bg-indigo-700"
         aria-label={open ? "Close InvoiceFlow AI" : "Open InvoiceFlow AI"}
       >
-        {open ? <X className="h-6 w-6" /> : <Sparkles className="h-6 w-6" />}
+        {open ? <X className="h-5 w-5" /> : <Sparkles className="h-5 w-5" />}
+        <span className="text-sm font-semibold">{open ? "Close" : "Ask AI"}</span>
       </motion.button>
-    </div>
+    </>
   );
 }

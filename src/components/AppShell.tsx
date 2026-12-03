@@ -13,6 +13,7 @@ type InvoiceLite = { id: string; number: string; clientName: string };
 
 export default function AppShell({
   orgSlug,
+  orgName,
   role,
   organizations,
   userName,
@@ -21,6 +22,7 @@ export default function AppShell({
   children,
 }: {
   orgSlug: string;
+  orgName: string;
   role: Role;
   organizations: Org[];
   userName: string;
@@ -75,7 +77,7 @@ export default function AppShell({
         invoices={invoices}
       />
 
-      <AiAssistantWidget orgSlug={orgSlug} />
+      <AiAssistantWidget orgSlug={orgSlug} orgName={orgName} />
     </div>
   );
 }

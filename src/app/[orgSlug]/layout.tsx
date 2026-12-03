@@ -12,7 +12,7 @@ export default async function OrgLayout({
   children: ReactNode;
   params: { orgSlug: string };
 }) {
-  const { organizationId, role } = await requireOrg(params.orgSlug);
+  const { organizationId, organization, role } = await requireOrg(params.orgSlug);
   const session = await getServerSession(authOptions);
   const organizations = session?.user?.id ? await getUserOrganizations(session.user.id) : [];
 
@@ -36,6 +36,7 @@ export default async function OrgLayout({
   return (
     <AppShell
       orgSlug={params.orgSlug}
+      orgName={organization.name}
       role={role}
       organizations={organizations.map((o) => ({ slug: o.slug, name: o.name }))}
       userName={userName}
