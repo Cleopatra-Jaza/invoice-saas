@@ -89,6 +89,52 @@ export async function sendInvoiceEmail({
   });
 }
 
+export async function sendOverdueReminderEmail({
+  to,
+  organizationName,
+  clientName,
+  invoiceNumber,
+  totalFormatted,
+  dueDate,
+  publicUrl,
+}: {
+  to: string;
+  organizationName: string;
+  clientName: string;
+  invoiceNumber: string;
+  totalFormatted: string;
+  dueDate: string;
+  publicUrl: string;
+}) {
+  const { transporter, from } = getTransporter();
+  const subject = `Reminder: invoice ${invoiceNumber} from ${organizationName} is past due`;
+
+  const text = [
+    `Hi ${clientName},`,
+    "",
+    `This is a friendly reminder that invoice ${invoiceNumber} from ${organizationName} was due on ${dueDate}.`,
+    `Amount due: ${totalFormatted}`,
+    "",
+    `View and pay the invoice: ${publicUrl}`,
+  ].join("\n");
+
+  const html = `
+    <div style="font-family: Arial, sans-serif; line-height: 1.5; color: #111827;">
+      <p>Hi ${clientName},</p>
+      <p>This is a friendly reminder that invoice <strong>${invoiceNumber}</strong> from <strong>${organizationName}</strong> was due on <strong>${dueDate}</strong>.</p>
+      <p><strong>Amount due:</strong> ${totalFormatted}</p>
+      <p>
+        <a href="${publicUrl}" style="display:inline-block;padding:10px 16px;background:#111827;color:#ffffff;text-decoration:none;border-radius:6px;">
+          View and pay invoice
+        </a>
+      </p>
+      <p style="font-size:12px;color:#374151;">If the button does not work, open this link:<br/>${publicUrl}</p>
+    </div>
+  `;
+
+  await transporter.sendMail({ from, to, subject, text, html });
+}
+
 export async function sendInviteEmail({
   to,
   organizationName,
