@@ -73,6 +73,16 @@ The demo workspace is **pre-seeded** and is a `PRO` organization, so it has no i
       <sub><b>Command palette</b> — press Ctrl/⌘ K to search clients, invoices, and pages.</sub>
     </td>
   </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="docs/screenshots/09-ai-copilot.png"><img src="docs/screenshots/09-ai-copilot.png" alt="InvoiceFlow AI copilot widget with workspace metrics" width="420" /></a>
+      <sub><b>AI Copilot</b> — tenant-scoped Gemini assistant for revenue, overdue invoices, and reminder drafts.</sub>
+    </td>
+    <td width="50%" valign="top">
+      <a href="docs/screenshots/10-activity-log.png"><img src="docs/screenshots/10-activity-log.png" alt="Workspace activity audit log timeline" width="420" /></a>
+      <sub><b>Activity log</b> — OWNER-only audit trail of invoice, client, and team actions.</sub>
+    </td>
+  </tr>
 </table>
 
 ---
