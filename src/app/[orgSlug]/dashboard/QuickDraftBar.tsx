@@ -2,51 +2,26 @@
 
 import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
-import { Sparkles, ArrowRight } from "lucide-react";
-
-type Draft = { clientText: string; description: string; amount?: number };
-
-function parseDraft(raw: string): Draft {
-  const text = raw.trim();
-  let rest = text;
-  let amount: number | undefined;
-
-  const amountMatch = rest.match(/(?:[$£€]\s*|\b)(\d{1,3}(?:,\d{3})*(?:\.\d{1,2})?|\d+(?:\.\d{1,2})?)/);
-  if (amountMatch && amountMatch.index !== undefined) {
-    const parsed = Number(amountMatch[1].replace(/,/g, ""));
-    if (Number.isFinite(parsed)) {
-      amount = parsed;
-      rest = `${rest.slice(0, amountMatch.index)} ${rest.slice(amountMatch.index + amountMatch[0].length)}`;
-    }
-  }
-
-  rest = rest.replace(/\s+/g, " ").replace(/^[\s\-–—]+|[\s\-–—]+$/g, "").trim();
-
-  const parts = rest
-    .split(/\s+[-–—]\s+/)
-    .map((part) => part.trim())
-    .filter(Boolean);
-
-  if (parts.length >= 2) {
-    return { clientText: parts[0], description: parts.slice(1).join(" - "), amount };
-  }
-  return { clientText: "", description: parts[0] ?? "", amount };
-}
+import { Sparkles, ArrowRight, Loader2 } from "lucide-react";
+import { generateInvoiceDraft } from "@/app/[orgSlug]/invoices/ai-draft-action";
 
 export default function QuickDraftBar({ orgSlug }: { orgSlug: string }) {
   const router = useRouter();
   const [value, setValue] = useState("");
+  const [loading, setLoading] = useState(false);
 
-  function submit(event: FormEvent) {
+  async function submit(event: FormEvent) {
     event.preventDefault();
-    const draft = parseDraft(value);
-    const params = new URLSearchParams();
-    if (draft.clientText) params.set("client", draft.clientText);
-    if (draft.description) params.set("desc", draft.description);
-    if (typeof draft.amount === "number" && Number.isFinite(draft.amount)) {
-      params.set("amount", String(draft.amount));
+    if (loading || !value.trim()) return;
+    setLoading(true);
+    try {
+      const draft = await generateInvoiceDraft(orgSlug, value);
+      const params = new URLSearchParams();
+      params.set("prefill", JSON.stringify(draft));
+      router.push(`/${orgSlug}/invoices/new?${params.toString()}`);
+    } finally {
+      setLoading(false);
     }
-    router.push(`/${orgSlug}/invoices/new?${params.toString()}`);
   }
 
   return (
@@ -71,10 +46,15 @@ export default function QuickDraftBar({ orgSlug }: { orgSlug: string }) {
         />
         <button
           type="submit"
-          className="inline-flex h-11 items-center justify-center gap-1.5 rounded-lg bg-white px-4 text-sm font-semibold text-indigo-700 shadow-sm transition hover:bg-indigo-50"
+          disabled={loading}
+          className="inline-flex h-11 items-center justify-center gap-1.5 rounded-lg bg-white px-4 text-sm font-semibold text-indigo-700 shadow-sm transition hover:bg-indigo-50 disabled:opacity-70"
         >
-          Create Draft
-          <ArrowRight className="h-4 w-4" />
+          {loading ? "Generating..." : "Create Draft"}
+          {loading ? (
+            <Loader2 className="h-4 w-4 animate-spin" />
+          ) : (
+            <ArrowRight className="h-4 w-4" />
+          )}
         </button>
       </div>
     </form>

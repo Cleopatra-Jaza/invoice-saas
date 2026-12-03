@@ -3,8 +3,10 @@
 import { useMemo, useState } from "react";
 import { useFormState, useFormStatus } from "react-dom";
 import Link from "next/link";
+import { Loader2, Sparkles } from "lucide-react";
 import { calcTotals, formatMoney } from "@/lib/money";
 import type { InvoiceFormState } from "./actions";
+import { generateInvoiceDraft } from "./ai-draft-action";
 
 type ClientOption = {
   id: string;
@@ -165,6 +167,9 @@ export default function InvoiceForm({
       ? initialValues.items
       : [{ description: "", quantity: 1, unitPrice: 0 }]
   );
+  const [aiPrompt, setAiPrompt] = useState("");
+  const [aiLoading, setAiLoading] = useState(false);
+  const [aiError, setAiError] = useState<string | null>(null);
 
   const totals = useMemo(() => calcTotals(items, Number(taxRate) || 0), [items, taxRate]);
   const selectedClient = clients.find((c) => c.id === clientId);
@@ -204,6 +209,27 @@ export default function InvoiceForm({
     const next = !vatEnabled;
     setVatEnabled(next);
     setTaxRate(next ? 20 : 0);
+  }
+  async function generateWithAi() {
+    if (aiLoading || !aiPrompt.trim()) return;
+    setAiLoading(true);
+    setAiError(null);
+    try {
+      const draft = await generateInvoiceDraft(orgSlug, aiPrompt);
+      if (draft.matchedClientId) {
+        setClientId(draft.matchedClientId);
+        setProjectId("");
+      }
+      setCurrency(draft.currency);
+      setTaxRate(draft.vatRate);
+      setVatEnabled(draft.vatRate > 0);
+      setNotes(draft.notes);
+      if (draft.items.length > 0) setItems(draft.items);
+    } catch {
+      setAiError("AI generation failed. Please try again or enter the items manually.");
+    } finally {
+      setAiLoading(false);
+    }
   }
 
   const payload = JSON.stringify({
@@ -252,6 +278,34 @@ export default function InvoiceForm({
 
   const sections = (
     <>
+      <div className="rounded-lg border border-indigo-200 bg-indigo-50/60 p-4">
+        <label className="block text-sm font-medium text-slate-800">
+          Describe the invoice (AI)
+        </label>
+        <div className="mt-2 flex flex-col gap-2 sm:flex-row">
+          <input
+            value={aiPrompt}
+            onChange={(e) => setAiPrompt(e.target.value)}
+            placeholder="Acme Corp - 10 hours React dev at $90/hr and UI audit $500, 20% VAT"
+            className="h-10 flex-1 rounded-md border border-slate-300 px-3 text-sm"
+          />
+          <button
+            type="button"
+            onClick={generateWithAi}
+            disabled={aiLoading}
+            className="inline-flex h-10 items-center justify-center gap-1.5 rounded-md bg-indigo-600 px-4 text-sm font-semibold text-white transition hover:bg-indigo-700 disabled:opacity-70"
+          >
+            {aiLoading ? (
+              <Loader2 className="h-4 w-4 animate-spin" />
+            ) : (
+              <Sparkles className="h-4 w-4" />
+            )}
+            {aiLoading ? "Generating..." : "Generate with AI"}
+          </button>
+        </div>
+        {aiError ? <p className="mt-2 text-sm text-red-600">{aiError}</p> : null}
+      </div>
+
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
           <label className="block text-sm font-medium text-slate-800">Client *</label>

@@ -5,7 +5,16 @@ import InvoiceForm from "../InvoiceForm";
 import { createInvoice } from "../actions";
 import { getMonthlyInvoiceCount, FREE_INVOICE_LIMIT } from "@/lib/plan";
 
-type Prefill = { clientText?: string; description?: string; amount?: number };
+type Prefill = {
+  clientText?: string;
+  description?: string;
+  amount?: number;
+  matchedClientId?: string | null;
+  currency?: string;
+  vatRate?: number;
+  notes?: string;
+  items?: { description: string; quantity: number; unitPrice: number }[];
+};
 
 function matchClient(
   clients: { id: string; name: string }[],
@@ -46,6 +55,9 @@ export default async function NewInvoicePage({
   let initialValues:
     | {
         clientId: string;
+        currency?: string;
+        taxRate?: number;
+        notes?: string;
         items: { description: string; quantity: number; unitPrice: number }[];
       }
     | undefined;
@@ -69,7 +81,16 @@ export default async function NewInvoicePage({
         ? Number(rawAmount)
         : undefined;
 
-  if (description || (amount !== undefined && Number.isFinite(amount))) {
+  if (Array.isArray(prefill.items) && prefill.items.length > 0) {
+    initialValues = {
+      clientId:
+        prefill.matchedClientId ?? matchClient(clients, clientText) ?? clients[0]?.id ?? "",
+      currency: prefill.currency,
+      taxRate: typeof prefill.vatRate === "number" ? prefill.vatRate : undefined,
+      notes: prefill.notes,
+      items: prefill.items,
+    };
+  } else if (description || (amount !== undefined && Number.isFinite(amount))) {
     initialValues = {
       clientId: matchClient(clients, clientText) ?? clients[0]?.id ?? "",
       items: [
