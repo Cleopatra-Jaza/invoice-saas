@@ -70,6 +70,7 @@ model Organization {
   projects               Project[]
   invoices               Invoice[]
   invitations            Invitation[]
+  auditLogs              AuditLog[]
 
   @@map("organizations")
 }
@@ -182,4 +183,20 @@ model Invitation {
 
   @@index([organizationId])
   @@map("invitations")
+}
+
+model AuditLog {
+  id             String       @id @default(cuid())
+  organizationId String
+  actorId        String?
+  actorName      String
+  action         String
+  entityType     String
+  entityId       String
+  metadata       String?
+  createdAt      DateTime     @default(now())
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@index([organizationId, createdAt])
+  @@map("audit_logs")
 }

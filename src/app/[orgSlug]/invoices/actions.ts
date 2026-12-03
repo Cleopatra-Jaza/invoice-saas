@@ -14,6 +14,7 @@ import { getInvoiceForOrg } from "@/lib/invoice-data";
 import { InvoicePdf } from "@/lib/pdf/InvoicePdf";
 import { sendInvoiceEmail } from "@/lib/email";
 import { canCreateInvoice } from "@/lib/plan";
+import { logAuditEvent, resolveActorName } from "@/lib/audit";
 
 export type InvoiceFormState = {
   errors?: Record<string, string[]>;
@@ -62,7 +63,7 @@ export async function createInvoice(
   _prevState: InvoiceFormState,
   formData: FormData
 ): Promise<InvoiceFormState> {
-  const { organizationId } = await requireOrg(orgSlug);
+  const { organizationId, userId } = await requireOrg(orgSlug);
   const org = await prisma.organization.findUnique({
     where: { id: organizationId },
     select: { plan: true },
@@ -101,13 +102,13 @@ export async function createInvoice(
 
   const totals = calcTotals(data.items, data.taxRate);
   const dueDate = new Date(data.dueDate);
-  let created = false;
+  let createdId: string | undefined;
 
   for (let attempt = 0; attempt < 3; attempt++) {
     try {
       await prisma.$transaction(async (tx) => {
         const number = await nextInvoiceNumber(tx, organizationId);
-        await tx.invoice.create({
+        const invoice = await tx.invoice.create({
           data: {
             organizationId,
             clientId: data.clientId,
@@ -131,8 +132,8 @@ export async function createInvoice(
             },
           },
         });
+        createdId = invoice.id;
       });
-      created = true;
       break;
     } catch (error) {
       if (
@@ -146,9 +147,19 @@ export async function createInvoice(
     }
   }
 
-  if (!created) {
+  if (!createdId) {
     return { message: "Failed to create invoice." };
   }
+
+  await logAuditEvent({
+    organizationId,
+    actorId: userId,
+    actorName: await resolveActorName(userId),
+    action: "INVOICE_CREATED",
+    entityType: "INVOICE",
+    entityId: createdId,
+    metadata: { total: totals.total, currency: data.currency },
+  });
 
   revalidatePath(`/${orgSlug}/invoices`);
   redirect(`/${orgSlug}/invoices`);
@@ -245,6 +256,14 @@ export async function deleteInvoice(
   }
 
   await prisma.invoice.deleteMany({ where: { id: invoiceId, organizationId } });
+  await logAuditEvent({
+    organizationId,
+    actorId: ctx.userId,
+    actorName: await resolveActorName(ctx.userId),
+    action: "INVOICE_DELETED",
+    entityType: "INVOICE",
+    entityId: invoiceId,
+  });
   revalidatePath(`/${orgSlug}/invoices`);
   return {};
 }
@@ -253,12 +272,20 @@ export async function markInvoiceSent(
   orgSlug: string,
   invoiceId: string
 ): Promise<{ message?: string }> {
-  const { organizationId } = await requireOrg(orgSlug);
+  const { organizationId, userId } = await requireOrg(orgSlug);
   const result = await prisma.invoice.updateMany({
     where: { id: invoiceId, organizationId, status: "DRAFT" },
     data: { status: "SENT", sentAt: new Date() },
   });
   if (result.count === 0) return { message: "Invalid status transition." };
+  await logAuditEvent({
+    organizationId,
+    actorId: userId,
+    actorName: await resolveActorName(userId),
+    action: "INVOICE_SENT",
+    entityType: "INVOICE",
+    entityId: invoiceId,
+  });
   revalidatePath(`/${orgSlug}/invoices`);
   revalidatePath(`/${orgSlug}/invoices/${invoiceId}`);
   return {};
@@ -268,7 +295,7 @@ export async function markInvoicePaid(
   orgSlug: string,
   invoiceId: string
 ): Promise<{ message?: string }> {
-  const { organizationId } = await requireOrg(orgSlug);
+  const { organizationId, userId } = await requireOrg(orgSlug);
   const result = await prisma.invoice.updateMany({
     where: {
       id: invoiceId,
@@ -278,6 +305,14 @@ export async function markInvoicePaid(
     data: { status: "PAID", paidAt: new Date() },
   });
   if (result.count === 0) return { message: "Invalid status transition." };
+  await logAuditEvent({
+    organizationId,
+    actorId: userId,
+    actorName: await resolveActorName(userId),
+    action: "INVOICE_PAID",
+    entityType: "INVOICE",
+    entityId: invoiceId,
+  });
   revalidatePath(`/${orgSlug}/invoices`);
   revalidatePath(`/${orgSlug}/invoices/${invoiceId}`);
   revalidatePath(`/${orgSlug}/dashboard`);

@@ -5,6 +5,7 @@ import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { requireOwner } from "@/lib/permissions";
 import { sendInviteEmail } from "@/lib/email";
+import { logAuditEvent, resolveActorName } from "@/lib/audit";
 
 export type TeamActionState = {
   message?: string;
@@ -59,7 +60,17 @@ export async function inviteMember(
       expiresAt,
       invitedById: ctx.userId,
     },
-    select: { token: true },
+select: { id: true, token: true },
+  });
+
+  await logAuditEvent({
+    organizationId: ctx.organizationId,
+    actorId: ctx.userId,
+    actorName: await resolveActorName(ctx.userId),
+    action: "MEMBER_INVITED",
+    entityType: "TEAM",
+    entityId: invitation.id,
+    metadata: { email },
   });
 
   const base = process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000";
@@ -92,7 +103,15 @@ export async function revokeInvitation(
     where: { id: invitationId, organizationId: ctx.organizationId, status: "PENDING" },
     data: { status: "REVOKED" },
   });
-  if (result.count === 0) return { error: "Invitation not found." };
+if (result.count === 0) return { error: "Invitation not found." };
+  await logAuditEvent({
+    organizationId: ctx.organizationId,
+    actorId: ctx.userId,
+    actorName: await resolveActorName(ctx.userId),
+    action: "INVITE_REVOKED",
+    entityType: "TEAM",
+    entityId: invitationId,
+  });
   revalidatePath(`/${orgSlug}/team`);
   return { message: "Invitation revoked." };
 }

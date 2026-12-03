@@ -10,6 +10,7 @@ import {
   FileText,
   UsersRound,
   CreditCard,
+  History,
   ChevronsUpDown,
   Check,
   X,
@@ -34,6 +35,7 @@ const NAV_ITEMS: NavItem[] = [
   { href: "invoices", label: "Invoices", icon: FileText },
   { href: "team", label: "Team", icon: UsersRound, ownerOnly: true },
   { href: "billing", label: "Billing", icon: CreditCard, ownerOnly: true },
+  { href: "activity", label: "Activity", icon: History, ownerOnly: true },
 ];
 
 export default function Sidebar({

@@ -2,6 +2,7 @@
 import type Stripe from "stripe";
 import { prisma } from "@/lib/prisma";
 import { getStripe } from "@/lib/stripe";
+import { logAuditEvent } from "@/lib/audit";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -55,7 +56,7 @@ export async function POST(req: Request) {
             session.metadata.invoiceId &&
             session.metadata.organizationId
           ) {
-            await prisma.invoice.updateMany({
+            const updated = await prisma.invoice.updateMany({
               where: {
                 id: session.metadata.invoiceId,
                 organizationId: session.metadata.organizationId,
@@ -63,6 +64,17 @@ export async function POST(req: Request) {
               },
               data: { status: "PAID", paidAt: new Date() },
             });
+            if (updated.count > 0) {
+              await logAuditEvent({
+                organizationId: session.metadata.organizationId,
+                actorId: null,
+                actorName: "Stripe",
+                action: "INVOICE_PAID",
+                entityType: "INVOICE",
+                entityId: session.metadata.invoiceId,
+                metadata: { eventId: event.id },
+              });
+            }
           }
           break;
         }
@@ -88,6 +100,15 @@ export async function POST(req: Request) {
             stripePriceId: getPriceId(subscription),
             ...(periodEnd ? { stripeCurrentPeriodEnd: periodEnd } : {}),
           },
+        });
+        await logAuditEvent({
+          organizationId,
+          actorId: null,
+          actorName: "Stripe",
+          action: "SUBSCRIPTION_ACTIVATED",
+          entityType: "BILLING",
+          entityId: organizationId,
+          metadata: { eventId: event.id },
         });
         break;
       }
