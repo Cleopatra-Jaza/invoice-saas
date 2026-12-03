@@ -7,6 +7,7 @@ import QuickDraftBar from "./QuickDraftBar";
 import RevenueChart from "./RevenueChart";
 import StatusDonut from "./StatusDonut";
 import { DollarSign, Clock, AlertTriangle, ChevronRight } from "lucide-react";
+import { AnimatedCounter, FadeInItem, FadeInStagger } from "@/components/MotionPrimitives";
 
 export const dynamic = "force-dynamic";
 
@@ -60,13 +61,15 @@ function DeltaBadge({
 function KpiCard({
   label,
   value,
+  currency,
   caption,
   icon: Icon,
   tint,
   delta,
 }: {
   label: string;
-  value: string;
+  value: number;
+  currency: string;
   caption: string;
   icon: typeof DollarSign;
   tint: string;
@@ -77,7 +80,9 @@ function KpiCard({
       <div className="flex items-start justify-between gap-3">
         <div>
           <p className="text-sm font-medium text-slate-600">{label}</p>
-          <p className="mt-2 text-2xl font-semibold tabular-nums text-slate-900">{value}</p>
+          <p className="mt-2 text-2xl font-semibold tabular-nums text-slate-900">
+            <AnimatedCounter value={value} format={(n) => formatMoney(n, currency)} />
+          </p>
         </div>
         <span className={`flex h-10 w-10 items-center justify-center rounded-lg ${tint}`}>
           <Icon className="h-5 w-5" />
@@ -149,64 +154,73 @@ export default async function OrgDashboardPage({
         </div>
       ) : (
         <>
-          <div className="grid gap-4 sm:grid-cols-3">
-            <KpiCard
-              label="Total Revenue"
-              value={formatMoney(data.totalRevenue, currency)}
-              caption="paid invoices"
-              icon={DollarSign}
-              tint="bg-emerald-50 text-emerald-600"
-              delta={
-                <DeltaBadge
-                  current={data.comparisons.revenue.current}
-                  previous={data.comparisons.revenue.previous}
-                />
-              }
-            />
-            <KpiCard
-              label="Pending"
-              value={formatMoney(data.pendingTotal, currency)}
-              caption={`${data.pendingCount} invoice(s)`}
-              icon={Clock}
-              tint="bg-amber-50 text-amber-600"
-              delta={
-                <DeltaBadge
-                  current={data.comparisons.pending.current}
-                  previous={data.comparisons.pending.previous}
-                  invert
-                />
-              }
-            />
-            <KpiCard
-              label="Overdue"
-              value={formatMoney(data.overdueTotal, currency)}
-              caption={`${data.overdueCount} invoice(s)`}
-              icon={AlertTriangle}
-              tint="bg-rose-50 text-rose-600"
-              delta={
-                <DeltaBadge
-                  current={data.comparisons.overdue.current}
-                  previous={data.comparisons.overdue.previous}
-                  invert
-                />
-              }
-            />
-          </div>
+          <FadeInStagger className="grid gap-4 sm:grid-cols-3">
+            <FadeInItem>
+              <KpiCard
+                label="Total Revenue"
+                value={data.totalRevenue}
+                currency={currency}
+                caption="paid invoices"
+                icon={DollarSign}
+                tint="bg-emerald-50 text-emerald-600"
+                delta={
+                  <DeltaBadge
+                    current={data.comparisons.revenue.current}
+                    previous={data.comparisons.revenue.previous}
+                  />
+                }
+              />
+            </FadeInItem>
+            <FadeInItem>
+              <KpiCard
+                label="Pending"
+                value={data.pendingTotal}
+                currency={currency}
+                caption={`${data.pendingCount} invoice(s)`}
+                icon={Clock}
+                tint="bg-amber-50 text-amber-600"
+                delta={
+                  <DeltaBadge
+                    current={data.comparisons.pending.current}
+                    previous={data.comparisons.pending.previous}
+                    invert
+                  />
+                }
+              />
+            </FadeInItem>
+            <FadeInItem>
+              <KpiCard
+                label="Overdue"
+                value={data.overdueTotal}
+                currency={currency}
+                caption={`${data.overdueCount} invoice(s)`}
+                icon={AlertTriangle}
+                tint="bg-rose-50 text-rose-600"
+                delta={
+                  <DeltaBadge
+                    current={data.comparisons.overdue.current}
+                    previous={data.comparisons.overdue.previous}
+                    invert
+                  />
+                }
+              />
+            </FadeInItem>
+          </FadeInStagger>
 
-          <div className="grid gap-4 lg:grid-cols-12">
-            <div className="rounded-xl border border-slate-200/80 bg-white p-5 shadow-sm lg:col-span-8">
+          <FadeInStagger className="grid gap-4 lg:grid-cols-12">
+            <FadeInItem className="rounded-xl border border-slate-200/80 bg-white p-5 shadow-sm lg:col-span-8">
               <h2 className="text-sm font-semibold text-slate-800">Revenue last 6 months</h2>
               <div className="mt-3">
                 <RevenueChart data={data.monthlyRevenue} currency={currency} />
               </div>
-            </div>
-            <div className="rounded-xl border border-slate-200/80 bg-white p-5 shadow-sm lg:col-span-4">
+            </FadeInItem>
+            <FadeInItem className="rounded-xl border border-slate-200/80 bg-white p-5 shadow-sm lg:col-span-4">
               <h2 className="text-sm font-semibold text-slate-800">Invoice status</h2>
               <div className="mt-3">
                 <StatusDonut data={data.statusBreakdown} currency={currency} />
               </div>
-            </div>
-          </div>
+            </FadeInItem>
+          </FadeInStagger>
 
           <div className="rounded-xl border border-slate-200/80 bg-white shadow-sm">
             <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4">

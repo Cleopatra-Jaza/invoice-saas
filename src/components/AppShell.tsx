@@ -4,6 +4,7 @@ import { ReactNode, useCallback, useEffect, useState } from "react";
 import Sidebar from "@/components/Sidebar";
 import Topbar from "@/components/Topbar";
 import CommandPalette from "@/components/CommandPalette";
+import AiAssistantWidget from "@/components/AiAssistantWidget";
 
 type Org = { slug: string; name: string };
 type Role = "OWNER" | "MEMBER";
@@ -73,6 +74,8 @@ export default function AppShell({
         clients={clients}
         invoices={invoices}
       />
+
+      <AiAssistantWidget orgSlug={orgSlug} />
     </div>
   );
 }

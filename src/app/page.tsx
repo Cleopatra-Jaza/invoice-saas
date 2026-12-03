@@ -9,6 +9,7 @@ import {
   CheckCircle2,
 } from "lucide-react";
 import BrandMark from "@/components/BrandMark";
+import { FadeInItem, FadeInStagger } from "@/components/MotionPrimitives";
 
 const FEATURES = [
   {
@@ -76,40 +77,49 @@ export default function Home() {
         }}
       >
         <div className="mx-auto max-w-6xl px-6 py-20 text-center">
-          <span className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-medium text-slate-600 shadow-sm">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-            B2B invoicing for modern teams
-          </span>
-          <h1 className="mx-auto mt-6 max-w-3xl text-4xl font-semibold tracking-tight text-slate-900 sm:text-5xl">
-            Run billing, projects, and teams in one workspace
-          </h1>
-          <p className="mx-auto mt-5 max-w-2xl text-base text-slate-600 sm:text-lg">
-            InvoiceFlow helps you manage clients, send professional invoices, and track revenue
-            across organizations with clear role-based access.
-          </p>
-
-          <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-            <Link
-              href="/login"
-              className="inline-flex h-12 items-center justify-center gap-2 rounded-lg bg-indigo-600 px-6 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700"
-            >
-              <Play className="h-4 w-4" />
-              Try Live Demo (1-Click)
-            </Link>
-            <Link
-              href="/signup"
-              className="inline-flex h-12 items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-6 text-sm font-semibold text-slate-900 shadow-sm transition hover:bg-slate-100"
-            >
-              Get Started
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-            <Link
-              href="/login"
-              className="inline-flex h-12 items-center justify-center rounded-lg px-6 text-sm font-semibold text-slate-700 transition hover:bg-slate-100"
-            >
-              Sign In
-            </Link>
-          </div>
+          <FadeInStagger>
+            <FadeInItem>
+              <span className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-medium text-slate-600 shadow-sm">
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                B2B invoicing for modern teams
+              </span>
+            </FadeInItem>
+            <FadeInItem>
+              <h1 className="mx-auto mt-6 max-w-3xl text-4xl font-semibold tracking-tight text-slate-900 sm:text-5xl">
+                Run billing, projects, and teams in one workspace
+              </h1>
+            </FadeInItem>
+            <FadeInItem>
+              <p className="mx-auto mt-5 max-w-2xl text-base text-slate-600 sm:text-lg">
+                InvoiceFlow helps you manage clients, send professional invoices, and track revenue
+                across organizations with clear role-based access.
+              </p>
+            </FadeInItem>
+            <FadeInItem>
+              <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+                <Link
+                  href="/login"
+                  className="inline-flex h-12 items-center justify-center gap-2 rounded-lg bg-indigo-600 px-6 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700"
+                >
+                  <Play className="h-4 w-4" />
+                  Try Live Demo (1-Click)
+                </Link>
+                <Link
+                  href="/signup"
+                  className="inline-flex h-12 items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-6 text-sm font-semibold text-slate-900 shadow-sm transition hover:bg-slate-100"
+                >
+                  Get Started
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+                <Link
+                  href="/login"
+                  className="inline-flex h-12 items-center justify-center rounded-lg px-6 text-sm font-semibold text-slate-700 transition hover:bg-slate-100"
+                >
+                  Sign In
+                </Link>
+              </div>
+            </FadeInItem>
+          </FadeInStagger>
 
           <div className="mx-auto mt-14 max-w-4xl text-left">
             <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xl">
@@ -182,11 +192,11 @@ export default function Home() {
           A focused feature set that covers the full billing lifecycle without the bloat.
         </p>
 
-        <div className="mt-10 grid gap-4 md:grid-cols-6">
+        <FadeInStagger className="mt-10 grid gap-4 md:grid-cols-6">
           {FEATURES.map((feature) => {
             const Icon = feature.icon;
             return (
-              <div
+              <FadeInItem
                 key={feature.title}
                 className={`rounded-xl border border-slate-200/80 bg-white p-6 shadow-sm transition hover:border-slate-300 hover:shadow-md ${feature.span}`}
               >
@@ -195,10 +205,10 @@ export default function Home() {
                 </span>
                 <h3 className="mt-4 text-base font-semibold text-slate-900">{feature.title}</h3>
                 <p className="mt-2 text-sm text-slate-600">{feature.body}</p>
-              </div>
+              </FadeInItem>
             );
           })}
-        </div>
+        </FadeInStagger>
       </section>
 
       <section className="border-t border-slate-200 bg-white">
