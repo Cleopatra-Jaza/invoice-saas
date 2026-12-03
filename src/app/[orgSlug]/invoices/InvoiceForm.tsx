@@ -27,6 +27,13 @@ type Initial = {
   items: Item[];
 };
 
+const ACCENTS = [
+  { name: "Indigo", value: "#4F46E5" },
+  { name: "Emerald", value: "#059669" },
+  { name: "Slate", value: "#0F172A" },
+  { name: "Rose", value: "#E11D48" },
+];
+
 const initialState: InvoiceFormState = {};
 
 function SubmitButton({ label }: { label: string }) {
@@ -51,6 +58,7 @@ function InvoicePreview({
   taxRate,
   dueDate,
   notes,
+  accentColor,
 }: {
   organizationName: string;
   client?: ClientOption;
@@ -60,14 +68,18 @@ function InvoicePreview({
   taxRate: number;
   dueDate: string;
   notes: string;
+  accentColor: string;
 }) {
   const issueDate = new Date().toISOString().slice(0, 10);
 
   return (
     <div className="rounded-xl border border-slate-200 bg-white p-8 shadow-lg">
+      <div className="mb-5 h-1.5 w-full rounded-full" style={{ backgroundColor: accentColor }} />
       <div className="flex items-start justify-between gap-4">
         <div>
-          <p className="text-lg font-semibold text-slate-900">{organizationName}</p>
+          <p className="text-lg font-semibold" style={{ color: accentColor }}>
+            {organizationName}
+          </p>
           <p className="text-xs uppercase tracking-wide text-slate-400">Invoice</p>
         </div>
         <div className="text-right">
@@ -145,6 +157,7 @@ export default function InvoiceForm({
   initialValues,
   submitLabel,
   organizationName,
+  invoiceId,
 }: {
   orgSlug: string;
   clients: ClientOption[];
@@ -153,6 +166,7 @@ export default function InvoiceForm({
   initialValues?: Partial<Initial>;
   submitLabel: string;
   organizationName?: string;
+  invoiceId?: string;
 }) {
   const [state, formAction] = useFormState(action, initialState);
   const [clientId, setClientId] = useState(initialValues?.clientId ?? clients[0]?.id ?? "");
@@ -170,6 +184,7 @@ export default function InvoiceForm({
   const [aiPrompt, setAiPrompt] = useState("");
   const [aiLoading, setAiLoading] = useState(false);
   const [aiError, setAiError] = useState<string | null>(null);
+  const [accentColor, setAccentColor] = useState(ACCENTS[0].value);
 
   const totals = useMemo(() => calcTotals(items, Number(taxRate) || 0), [items, taxRate]);
   const selectedClient = clients.find((c) => c.id === clientId);
@@ -304,6 +319,34 @@ export default function InvoiceForm({
           </button>
         </div>
         {aiError ? <p className="mt-2 text-sm text-red-600">{aiError}</p> : null}
+      </div>
+
+      <div>
+        <label className="block text-sm font-medium text-slate-800">Brand Accent Color</label>
+        <div className="mt-2 flex flex-wrap gap-2">
+          {ACCENTS.map((accent) => {
+            const active = accent.value.toLowerCase() === accentColor.toLowerCase();
+            return (
+              <button
+                key={accent.value}
+                type="button"
+                onClick={() => setAccentColor(accent.value)}
+                aria-pressed={active}
+                className={`inline-flex items-center gap-2 rounded-lg border px-3 py-1.5 text-sm transition ${
+                  active
+                    ? "border-indigo-500 bg-indigo-50 text-indigo-700"
+                    : "border-slate-300 text-slate-700 hover:bg-slate-50"
+                }`}
+              >
+                <span
+                  className="h-4 w-4 rounded-full"
+                  style={{ backgroundColor: accent.value }}
+                />
+                {accent.name}
+              </button>
+            );
+          })}
+        </div>
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2">
@@ -498,6 +541,14 @@ export default function InvoiceForm({
 
       <div className="flex items-center gap-3">
         <SubmitButton label={submitLabel} />
+        {invoiceId ? (
+          <a
+            href={`/api/invoices/${invoiceId}/pdf?org=${orgSlug}&color=${encodeURIComponent(accentColor)}`}
+            className="text-sm font-medium text-indigo-600 hover:text-indigo-700"
+          >
+            Download PDF
+          </a>
+        ) : null}
         <Link
           href={`/${orgSlug}/invoices`}
           className="text-sm text-slate-600 hover:text-slate-900"
@@ -536,6 +587,7 @@ export default function InvoiceForm({
             taxRate={taxRate}
             dueDate={dueDate}
             notes={notes}
+            accentColor={accentColor}
           />
         </div>
       </div>

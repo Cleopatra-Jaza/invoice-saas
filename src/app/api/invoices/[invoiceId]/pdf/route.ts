@@ -24,6 +24,9 @@ export async function GET(
   if (!orgSlug) {
     return NextResponse.json({ error: "Not found" }, { status: 404 });
   }
+  const colorParam = searchParams.get("color");
+  const accentColor =
+    colorParam && /^#[0-9A-Fa-f]{6}$/.test(colorParam) ? colorParam : undefined;
 
   const membership = await prisma.membership.findFirst({
     where: { userId: session.user.id, organization: { slug: orgSlug } },
@@ -38,7 +41,7 @@ export async function GET(
     return NextResponse.json({ error: "Not found" }, { status: 404 });
   }
 
-  const document = React.createElement(InvoicePdf, { invoice });
+  const document = React.createElement(InvoicePdf, { invoice, accentColor });
   let buffer: Buffer;
   try {
     buffer = await renderToBuffer(

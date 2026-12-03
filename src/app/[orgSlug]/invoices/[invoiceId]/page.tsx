@@ -18,8 +18,10 @@ const statusStyles: Record<string, string> = {
 
 export default async function InvoiceDetailPage({
   params,
+  searchParams,
 }: {
   params: { orgSlug: string; invoiceId: string };
+  searchParams: { color?: string };
 }) {
   const { organizationId, role } = await requireOrg(params.orgSlug);
   await syncOverdueInvoices(organizationId);
@@ -34,6 +36,12 @@ export default async function InvoiceDetailPage({
 
   if (!invoice) notFound();
   const status = effectiveStatus(invoice.status, invoice.dueDate);
+  const colorParam = searchParams.color;
+  const accentColor =
+    colorParam && /^#[0-9A-Fa-f]{6}$/.test(colorParam) ? colorParam : undefined;
+  const pdfHref = `/api/invoices/${invoice.id}/pdf?org=${params.orgSlug}${
+    accentColor ? `&color=${encodeURIComponent(accentColor)}` : ""
+  }`;
   const appUrl = process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000";
   const publicUrl = `${appUrl}/invoice/${invoice.publicToken}`;
 
@@ -57,7 +65,7 @@ export default async function InvoiceDetailPage({
         <div className="flex flex-col items-end gap-2">
           <div className="flex flex-wrap items-center gap-2">
             <a
-              href={`/api/invoices/${invoice.id}/pdf?org=${params.orgSlug}`}
+              href={pdfHref}
               className="rounded-md border border-slate-300 px-3 py-1.5 text-sm text-gray-900 hover:bg-slate-50"
             >
               Download PDF

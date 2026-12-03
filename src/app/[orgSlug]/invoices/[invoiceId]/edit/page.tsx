@@ -46,6 +46,7 @@ export default async function EditInvoicePage({
         clients={clients}
         projects={projects}
         action={action}
+        invoiceId={invoice.id}
         submitLabel="Save changes"
         initialValues={{
           clientId: invoice.clientId,

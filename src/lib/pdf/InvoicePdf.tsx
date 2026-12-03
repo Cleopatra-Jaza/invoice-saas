@@ -28,17 +28,33 @@ const styles = StyleSheet.create({
   notes: { marginTop: 20, paddingTop: 10, borderTopWidth: 1, borderTopColor: "#E5E7EB" },
 });
 
-export function InvoicePdf({ invoice }: { invoice: InvoicePlain }) {
+export function InvoicePdf({
+  invoice,
+  accentColor = "#4F46E5",
+}: {
+  invoice: InvoicePlain;
+  accentColor?: string;
+}) {
   const date = (iso: string) => iso.slice(0, 10);
   return (
     <Document>
       <Page size="A4" style={styles.page}>
+        <View
+          style={{
+            height: 6,
+            backgroundColor: accentColor,
+            borderRadius: 3,
+            marginBottom: 20,
+          }}
+        />
         <View style={styles.header}>
           <View>
-            <Text style={styles.orgName}>{invoice.organization.name}</Text>
+            <Text style={[styles.orgName, { color: accentColor }]}>
+              {invoice.organization.name}
+            </Text>
           </View>
           <View>
-            <Text style={styles.title}>INVOICE</Text>
+            <Text style={[styles.title, { color: accentColor }]}>INVOICE</Text>
             <Text style={styles.meta}>{invoice.number}</Text>
             <Text style={styles.meta}>Status: {invoice.status}</Text>
             <Text style={styles.meta}>Issue: {date(invoice.issueDate)}</Text>
