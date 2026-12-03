@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { GoogleGenerativeAI } from "@google/generative-ai";
+import { GoogleGenAI } from "@google/genai";
 import { prisma } from "@/lib/prisma";
 import { requireOrg, getCurrentUser } from "@/lib/session";
 import { formatMoney } from "@/lib/money";
@@ -128,13 +128,9 @@ export async function POST(
   }
 
   try {
-    const genAI = new GoogleGenerativeAI(apiKey);
-    const model = genAI.getGenerativeModel({
+    const ai = new GoogleGenAI({ apiKey });
+    const response = await ai.models.generateContent({
       model: "gemini-2.5-flash",
-      systemInstruction: SYSTEM_PROMPT,
-    });
-
-    const result = await model.generateContent({
       contents: [
         {
           role: "user",
@@ -145,11 +141,13 @@ export async function POST(
           parts: [{ text: m.content }],
         })),
       ],
+      config: { systemInstruction: SYSTEM_PROMPT },
     });
 
-    const reply = result.response.text().trim();
+    const reply = (response.text ?? "").trim();
     return NextResponse.json({ reply: reply || "I could not generate a response." });
-  } catch {
+  } catch (err) {
+    console.error("[AI_ERROR]", err);
     const reply = [
       "I hit a snag reaching the AI service. Here is your live workspace summary instead:",
       "",

@@ -1,7 +1,7 @@
 "use server";
 
 import { z } from "zod";
-import { GoogleGenerativeAI } from "@google/generative-ai";
+import { GoogleGenAI } from "@google/genai";
 import { prisma } from "@/lib/prisma";
 import { requireOrg } from "@/lib/session";
 
@@ -112,12 +112,7 @@ export async function generateInvoiceDraft(
   }
 
   try {
-    const genAI = new GoogleGenerativeAI(apiKey);
-    const model = genAI.getGenerativeModel({
-      model: "gemini-2.5-flash",
-      generationConfig: { responseMimeType: "application/json" },
-    });
-
+    const ai = new GoogleGenAI({ apiKey });
     const clientList = clients.map((c) => `- ${c.id}: ${c.name}`).join("\n");
     const instruction = [
       "You extract structured invoice data from a short natural-language brief.",
@@ -133,8 +128,12 @@ export async function generateInvoiceDraft(
       `Brief: ${prompt}`,
     ].join("\n");
 
-    const response = await model.generateContent(instruction);
-    const raw = response.response.text().trim().replace(/^```(?:json)?/i, "").replace(/```$/, "");
+    const response = await ai.models.generateContent({
+      model: "gemini-2.5-flash",
+      contents: instruction,
+      config: { responseMimeType: "application/json" },
+    });
+    const raw = (response.text ?? "").trim().replace(/^```(?:json)?/i, "").replace(/```$/, "");
     const parsed = draftSchema.safeParse(JSON.parse(raw));
     if (!parsed.success) {
       return fallbackDraft(prompt, clients);
@@ -154,7 +153,8 @@ export async function generateInvoiceDraft(
       notes: data.notes,
       items: data.items,
     };
-  } catch {
+  } catch (err) {
+    console.error("[AI_ERROR]", err);
     return fallbackDraft(prompt, clients);
   }
 }
