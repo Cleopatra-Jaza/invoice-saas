@@ -9,6 +9,8 @@
 [![Stripe](https://img.shields.io/badge/Stripe-Checkout%20%2B%20Webhooks-635BFF?logo=stripe&logoColor=white)](https://stripe.com)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3-06B6D4?logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
 [![CI](https://github.com/Cleopatra-Jaza/invoice-saas/actions/workflows/ci.yml/badge.svg)](https://github.com/Cleopatra-Jaza/invoice-saas/actions/workflows/ci.yml)
+[![Gemini](https://img.shields.io/badge/Gemini-Flash-8E75B2?logo=googlegemini&logoColor=white)](https://ai.google.dev)
+[![Playwright](https://img.shields.io/badge/Playwright-E2E-2EAD33?logo=playwright&logoColor=white)](https://playwright.dev)
 
 **Live demo:** https://invoice-saas-one-lyart.vercel.app/
 
@@ -107,6 +109,19 @@ The demo workspace is **pre-seeded** and is a `PRO` organization, so it has no i
 - Per-organization KPIs (revenue, pending, overdue), a six-month revenue chart, and recent invoices.
 - Currency-aware views that default to the organization’s most-used currency.
 
+**AI Workspace Copilot & Quick Invoice Draft**
+- Gemini-powered **Ask AI** widget scoped strictly to the tenant’s live metrics (revenue, pending, overdue, top clients), with off-topic guardrails and a graceful stats-based fallback when `GEMINI_API_KEY` is unset.
+- Natural-language **Quick Invoice Draft** generator that extracts client, line items, currency, and VAT, validated with Zod before pre-filling the split-screen invoice builder.
+
+**Automated overdue cron & reminders**
+- Daily Vercel Cron job (`/api/cron/overdue-reminders`, secured with `CRON_SECRET`) transitions past-due `SENT` invoices to `OVERDUE` and emails each client a polite reminder with the tokenized public payment link.
+
+**Workspace audit logs**
+- Database-backed `AuditLog` trail per organization covering invoice, client, and team actions, surfaced on the OWNER-only `/activity` page.
+
+**Testing**
+- Vitest unit tests for invoice math and RBAC helpers, plus Playwright E2E smoke tests (`e2e/`) covering the landing page, demo login, dashboard, and command palette.
+
 ---
 
 ## Tech stack
@@ -122,7 +137,8 @@ The demo workspace is **pre-seeded** and is a `PRO` organization, so it has no i
 | PDF generation | `@react-pdf/renderer` (pdfkit) |
 | Email | Nodemailer over SMTP |
 | Validation | Zod |
-| Testing | Vitest (unit tests for invoice math & RBAC permissions) |
+| AI | Google Gemini via `@google/genai` (Copilot + Quick Draft) |
+| Testing | Vitest (unit) + Playwright (E2E in `e2e/`) |
 | Hosting | Vercel + Neon Postgres |
 | Quality gates | GitHub Actions CI (`tsc --noEmit`, ESLint, Vitest, production `next build`) |
 
@@ -250,6 +266,8 @@ Names and purpose only — never commit real values.
 | `EMAIL_FROM` | From address used on outgoing mail. |
 | `NEXT_PUBLIC_APP_URL` | Public base URL used in links and Stripe redirects. |
 | `NEXT_PUBLIC_DEMO_ENABLED` | `true` shows the **Try the demo** button on `/login`. |
+| `GEMINI_API_KEY` | Google AI Studio key for the AI Copilot and Quick Draft (optional; falls back to stats/regex when unset). |
+| `CRON_SECRET` | Bearer token required by the `/api/cron/overdue-reminders` cron endpoint. |
 
 ### Stripe webhooks locally
 
@@ -276,9 +294,7 @@ Copy the printed signing secret into `STRIPE_WEBHOOK_SECRET` and restart the dev
 
 - **Organization slug rename** with redirects from the previous slug.
 - **Postgres row-level security** so tenant isolation is enforced by the database as well as the application.
-- **Background jobs / cron** for overdue transitions, payment reminders, and email retries.
 - **Rate limiting** on auth, public invoice, and checkout endpoints.
-- **Audit log** for destructive actions and billing changes.
 
 ---
 
