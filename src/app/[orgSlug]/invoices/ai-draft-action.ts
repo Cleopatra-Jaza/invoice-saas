@@ -34,6 +34,8 @@ const draftSchema = z.object({
 
 type ClientLite = { id: string; name: string };
 
+const MODELS = ["gemini-2.5-flash-lite", "gemini-3-flash-preview", "gemini-2.0-flash"];
+
 function matchClient(clients: ClientLite[], text: string): string | null {
   const needle = text.trim().toLowerCase();
   if (!needle) return null;
@@ -112,7 +114,10 @@ export async function generateInvoiceDraft(
   }
 
   try {
-    const ai = new GoogleGenAI({ apiKey });
+    const ai = new GoogleGenAI({
+      apiKey,
+      httpOptions: { apiVersion: "v1beta" },
+    });
     const clientList = clients.map((c) => `- ${c.id}: ${c.name}`).join("\n");
     const instruction = [
       "You extract structured invoice data from a short natural-language brief.",
@@ -128,12 +133,27 @@ export async function generateInvoiceDraft(
       `Brief: ${prompt}`,
     ].join("\n");
 
-    const response = await ai.models.generateContent({
-      model: "gemini-flash-latest",
-      contents: instruction,
-      config: { responseMimeType: "application/json" },
-    });
-    const raw = (response.text ?? "").trim().replace(/^```(?:json)?/i, "").replace(/```$/, "");
+    let raw = "";
+    let lastError: unknown = null;
+    for (const model of MODELS) {
+      try {
+        const response = await ai.models.generateContent({
+          model,
+          contents: instruction,
+          config: { responseMimeType: "application/json" },
+        });
+        raw = (response.text ?? "").trim().replace(/^```(?:json)?/i, "").replace(/```$/, "");
+        if (raw) break;
+      } catch (err) {
+        lastError = err;
+        console.error("[AI_ERROR]", err);
+      }
+    }
+
+    if (!raw) {
+      throw lastError ?? new Error("No model succeeded");
+    }
+
     const parsed = draftSchema.safeParse(JSON.parse(raw));
     if (!parsed.success) {
       return fallbackDraft(prompt, clients);

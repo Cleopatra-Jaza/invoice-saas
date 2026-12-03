@@ -9,6 +9,8 @@ export const dynamic = "force-dynamic";
 
 type ChatMessage = { role: "user" | "assistant"; content: string };
 
+const MODELS = ["gemini-2.5-flash-lite", "gemini-3-flash-preview", "gemini-2.0-flash"];
+
 const SYSTEM_PROMPT = [
   "You are InvoiceFlow AI, a concise assistant embedded in a multi-tenant invoicing SaaS.",
   "Answer ONLY using the workspace metrics provided in the context. Never invent numbers, invoices, or clients.",
@@ -128,24 +130,43 @@ export async function POST(
   }
 
   try {
-    const ai = new GoogleGenAI({ apiKey });
-    const response = await ai.models.generateContent({
-      model: "gemini-flash-latest",
-      contents: [
-        {
-          role: "user",
-          parts: [{ text: `Workspace metrics:\n${summary}` }],
-        },
-        ...messages.map((m) => ({
-          role: m.role === "assistant" ? "model" : "user",
-          parts: [{ text: m.content }],
-        })),
-      ],
-      config: { systemInstruction: SYSTEM_PROMPT },
+    const ai = new GoogleGenAI({
+      apiKey,
+      httpOptions: { apiVersion: "v1beta" },
     });
 
-    const reply = (response.text ?? "").trim();
-    return NextResponse.json({ reply: reply || "I could not generate a response." });
+    const contents = [
+      {
+        role: "user",
+        parts: [{ text: `Workspace metrics:\n${summary}` }],
+      },
+      ...messages.map((m) => ({
+        role: m.role === "assistant" ? "model" : "user",
+        parts: [{ text: m.content }],
+      })),
+    ];
+
+    let reply = "";
+    let lastError: unknown = null;
+    for (const model of MODELS) {
+      try {
+        const response = await ai.models.generateContent({
+          model,
+          contents,
+          config: { systemInstruction: SYSTEM_PROMPT },
+        });
+        reply = (response.text ?? "").trim();
+        if (reply) break;
+      } catch (err) {
+        lastError = err;
+        console.error("[AI_ERROR]", err);
+      }
+    }
+
+    if (!reply) {
+      throw lastError ?? new Error("No model succeeded");
+    }
+    return NextResponse.json({ reply });
   } catch (err) {
     console.error("[AI_ERROR]", err);
     const reply = [
