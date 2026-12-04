@@ -49,7 +49,7 @@ export default function AppShell({
   }, []);
 
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-indigo-50/40 to-violet-50/40">
       <Sidebar
         orgSlug={orgSlug}
         role={role}

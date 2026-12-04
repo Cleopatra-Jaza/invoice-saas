@@ -76,7 +76,7 @@ function KpiCard({
   delta: ReactNode;
 }) {
   return (
-    <div className="rounded-xl border border-slate-200/80 bg-white p-5 shadow-sm">
+    <div className="rounded-xl border border-white/60 bg-white/75 p-5 shadow-sm backdrop-blur-md">
       <div className="flex items-start justify-between gap-3">
         <div>
           <p className="text-sm font-medium text-slate-600">{label}</p>
@@ -208,13 +208,13 @@ export default async function OrgDashboardPage({
           </FadeInStagger>
 
           <FadeInStagger className="grid gap-4 lg:grid-cols-12">
-            <FadeInItem className="rounded-xl border border-slate-200/80 bg-white p-5 shadow-sm lg:col-span-8">
+            <FadeInItem className="rounded-xl border border-white/60 bg-white/75 p-5 shadow-sm backdrop-blur-md lg:col-span-8">
               <h2 className="text-sm font-semibold text-slate-800">Revenue last 6 months</h2>
               <div className="mt-3">
                 <RevenueChart data={data.monthlyRevenue} currency={currency} />
               </div>
             </FadeInItem>
-            <FadeInItem className="rounded-xl border border-slate-200/80 bg-white p-5 shadow-sm lg:col-span-4">
+            <FadeInItem className="rounded-xl border border-white/60 bg-white/75 p-5 shadow-sm backdrop-blur-md lg:col-span-4">
               <h2 className="text-sm font-semibold text-slate-800">Invoice status</h2>
               <div className="mt-3">
                 <StatusDonut data={data.statusBreakdown} currency={currency} />
@@ -222,7 +222,7 @@ export default async function OrgDashboardPage({
             </FadeInItem>
           </FadeInStagger>
 
-          <div className="rounded-xl border border-slate-200/80 bg-white shadow-sm">
+          <div className="rounded-xl border border-white/60 bg-white/75 shadow-sm backdrop-blur-md">
             <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4">
               <h2 className="text-sm font-semibold text-slate-800">Recent invoices</h2>
               <Link

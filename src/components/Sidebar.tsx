@@ -83,7 +83,7 @@ export default function Sidebar({
       />
 
       <aside
-        className={`fixed inset-y-0 left-0 z-50 flex w-64 flex-col border-r border-slate-200 bg-slate-50/70 backdrop-blur transition-transform duration-200 md:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-50 flex w-64 flex-col border-r border-white/60 bg-white/75 backdrop-blur-md transition-transform duration-200 md:translate-x-0 ${
           mobileOpen ? "translate-x-0" : "-translate-x-full"
         }`}
         aria-label="Primary"
@@ -107,7 +107,7 @@ export default function Sidebar({
           <button
             type="button"
             onClick={() => setSwitcherOpen((v) => !v)}
-            className="flex w-full items-center gap-2.5 rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-left shadow-sm transition hover:border-slate-300"
+            className="flex w-full items-center gap-2.5 rounded-xl border border-white/60 bg-white/75 px-3 py-2.5 text-left shadow-sm backdrop-blur-md transition hover:border-slate-300/70"
             aria-haspopup="listbox"
             aria-expanded={switcherOpen}
           >
@@ -164,8 +164,8 @@ export default function Sidebar({
                 onClick={onClose}
                 className={`relative flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium transition ${
                   active
-                    ? "bg-white text-indigo-700 shadow-sm"
-                    : "text-slate-700 hover:bg-white/70 hover:text-slate-900"
+                    ? "bg-white/90 text-indigo-700 shadow-sm backdrop-blur-md"
+                    : "text-slate-700 hover:bg-white/60 hover:text-slate-900"
                 }`}
               >
                 {active ? (
