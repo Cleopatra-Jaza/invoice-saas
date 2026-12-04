@@ -33,11 +33,11 @@ export default function DeleteInvoiceButton({
             router.refresh();
           });
         }}
-        className="rounded-md border border-red-300 px-3 py-1.5 text-sm text-red-700 hover:bg-red-50 disabled:opacity-60"
+        className="rounded-md border border-red-300 px-3 py-1.5 text-sm text-rose-300 hover:bg-red-50 disabled:opacity-60"
       >
         {pending ? "Deleting..." : "Delete"}
       </button>
-      {message ? <span className="text-xs text-red-600">{message}</span> : null}
+      {message ? <span className="text-xs text-rose-300">{message}</span> : null}
     </div>
   );
 }

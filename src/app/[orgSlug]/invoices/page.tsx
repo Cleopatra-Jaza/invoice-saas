@@ -8,10 +8,10 @@ import type { InvoiceStatus } from "@prisma/client";
 import { getMonthlyInvoiceCount, FREE_INVOICE_LIMIT } from "@/lib/plan";
 
 const statusStyles: Record<string, string> = {
-  DRAFT: "bg-slate-100 text-gray-900",
-  SENT: "bg-blue-100 text-blue-700",
-  PAID: "bg-green-100 text-green-700",
-  OVERDUE: "bg-red-100 text-red-700",
+  DRAFT: "bg-white/10 text-slate-100",
+  SENT: "bg-blue-500/15 text-blue-300",
+  PAID: "bg-emerald-500/15 text-emerald-300",
+  OVERDUE: "bg-rose-500/15 text-rose-300",
 };
 
 const allowedStatuses: InvoiceStatus[] = ["DRAFT", "SENT", "PAID", "OVERDUE"];
@@ -50,8 +50,8 @@ export default async function InvoicesPage({
     <div className="space-y-4">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-semibold text-slate-900">Invoices</h1>
-          <p className="mt-1 text-sm text-gray-700">
+          <h1 className="text-2xl font-semibold text-slate-100">Invoices</h1>
+          <p className="mt-1 text-sm text-slate-300">
             {organization.plan === "PRO"
               ? "Unlimited"
               : `${monthlyUsed}/${FREE_INVOICE_LIMIT} invoices this month`}
@@ -60,14 +60,14 @@ export default async function InvoicesPage({
         <div className="flex flex-wrap items-center gap-2">
           <a
             href={`/api/${params.orgSlug}/invoices/export`}
-            className="inline-flex items-center justify-center gap-1.5 rounded-md border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-800 hover:bg-slate-50"
+            className="inline-flex items-center justify-center gap-1.5 rounded-md border border-white/10 bg-slate-900/60 px-4 py-2 text-sm font-medium text-slate-800 hover:bg-slate-900/50"
           >
             <Download className="h-4 w-4" />
             Export CSV
           </a>
           <Link
             href={`/${params.orgSlug}/invoices/new`}
-            className="inline-flex items-center justify-center rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-800"
+            className="inline-flex items-center justify-center rounded-md bg-indigo-500 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-400"
           >
             New invoice
           </Link>
@@ -78,13 +78,13 @@ export default async function InvoicesPage({
           name="q"
           defaultValue={q}
           placeholder="Search by number"
-          className="w-full max-w-sm rounded-md border border-slate-300 px-3 py-2 text-sm"
+          className="w-full max-w-sm rounded-md border border-white/10 bg-white/5 px-3 py-2 text-sm text-slate-100 placeholder:text-slate-400"
         />
         <select
           name="status"
           defaultValue={searchParams.status ?? ""}
           autoComplete="off"
-          className="rounded-md border border-slate-300 px-3 py-2 text-sm"
+          className="rounded-md border border-white/10 bg-white/5 px-3 py-2 text-sm text-slate-100 placeholder:text-slate-400"
         >
           <option value="">All statuses</option>
           <option value="DRAFT">DRAFT</option>
@@ -92,18 +92,18 @@ export default async function InvoicesPage({
           <option value="PAID">PAID</option>
           <option value="OVERDUE">OVERDUE</option>
         </select>
-        <button className="rounded-md border border-slate-300 px-3 py-2 text-sm text-gray-900 hover:bg-slate-50">
+        <button className="rounded-md border border-white/10 px-3 py-2 text-sm text-slate-100 hover:bg-slate-900/50">
           Filter
         </button>
       </form>
       {invoices.length === 0 ? (
-        <div className="rounded-lg border border-dashed border-slate-300 bg-white p-8 text-center text-sm text-gray-700">
+        <div className="rounded-lg border border-dashed border-white/10 bg-slate-900/60 p-8 text-center text-sm text-slate-300">
           No invoices found.
         </div>
       ) : (
-        <div className="overflow-x-auto rounded-lg border border-slate-200 bg-white">
+        <div className="overflow-x-auto rounded-lg border border-white/10 bg-slate-900/60">
           <table className="min-w-full text-left text-sm">
-            <thead className="border-b border-slate-200 bg-slate-50 text-gray-700">
+            <thead className="border-b border-white/10 bg-slate-900/50 text-slate-300">
               <tr>
                 <th className="px-4 py-3 font-medium">Number</th>
                 <th className="px-4 py-3 font-medium">Client</th>
@@ -122,15 +122,15 @@ export default async function InvoicesPage({
                     <td className="px-4 py-3">
                       <Link
                         href={`/${params.orgSlug}/invoices/${inv.id}`}
-                        className="font-medium text-blue-700 underline hover:text-blue-800"
+                        className="font-medium text-blue-300 underline hover:text-blue-800"
                       >
                         {inv.number}
                       </Link>
                     </td>
-                    <td className="px-4 py-3 text-gray-900">{inv.client.name}</td>
-                    <td className="px-4 py-3 text-gray-900">{inv.issueDate.toISOString().slice(0, 10)}</td>
-                    <td className="px-4 py-3 text-gray-900">{inv.dueDate.toISOString().slice(0, 10)}</td>
-                    <td className="px-4 py-3 text-gray-900">
+                    <td className="px-4 py-3 text-slate-100">{inv.client.name}</td>
+                    <td className="px-4 py-3 text-slate-100">{inv.issueDate.toISOString().slice(0, 10)}</td>
+                    <td className="px-4 py-3 text-slate-100">{inv.dueDate.toISOString().slice(0, 10)}</td>
+                    <td className="px-4 py-3 text-slate-100">
                       {formatMoney(inv.total.toString(), inv.currency)}
                     </td>
                     <td className="px-4 py-3">
@@ -141,7 +141,7 @@ export default async function InvoicesPage({
                     <td className="px-4 py-3">
                       <Link
                         href={`/${params.orgSlug}/invoices/${inv.id}`}
-                        className="text-sm text-blue-700 underline hover:text-blue-800"
+                        className="text-sm text-blue-300 underline hover:text-blue-800"
                       >
                         View
                       </Link>

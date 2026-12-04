@@ -12,10 +12,10 @@ import { AnimatedCounter, FadeInItem, FadeInStagger } from "@/components/MotionP
 export const dynamic = "force-dynamic";
 
 const statusStyles: Record<string, string> = {
-  DRAFT: "border-slate-200 bg-slate-100 text-slate-700",
-  SENT: "border-blue-200 bg-blue-50 text-blue-700",
-  PAID: "border-emerald-200 bg-emerald-50 text-emerald-700",
-  OVERDUE: "border-rose-200 bg-rose-50 text-rose-700",
+  DRAFT: "border-white/15 bg-white/10 text-slate-300",
+  SENT: "border-blue-400/30 bg-blue-500/15 text-blue-300",
+  PAID: "border-emerald-400/30 bg-emerald-500/15 text-emerald-300",
+  OVERDUE: "border-rose-400/30 bg-rose-500/15 text-rose-300",
 };
 
 function initials(name: string) {
@@ -38,7 +38,7 @@ function DeltaBadge({
 }) {
   if (previous === 0) {
     return (
-      <span className="inline-flex items-center rounded-full bg-indigo-50 px-2 py-0.5 text-xs font-medium text-indigo-700">
+      <span className="inline-flex items-center rounded-full bg-indigo-500/20 px-2 py-0.5 text-xs font-medium text-indigo-200">
         This month
       </span>
     );
@@ -46,14 +46,16 @@ function DeltaBadge({
   const pct = ((current - previous) / previous) * 100;
   const up = pct >= 0;
   const good = invert ? !up : up;
-  const tone = good ? "bg-emerald-50 text-emerald-700" : "bg-rose-50 text-rose-700";
+  const tone = good
+    ? "bg-emerald-500/15 text-emerald-300"
+    : "bg-rose-500/15 text-rose-300";
   return (
     <span
       className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium ${tone}`}
     >
       <span aria-hidden="true">{up ? "\u25B2" : "\u25BC"}</span>
       <span className="tabular-nums">{Math.abs(pct).toFixed(1)}%</span>
-      <span className="font-normal text-slate-500">vs last month</span>
+      <span className="font-normal text-slate-400">vs last month</span>
     </span>
   );
 }
@@ -76,11 +78,11 @@ function KpiCard({
   delta: ReactNode;
 }) {
   return (
-    <div className="rounded-xl border border-white/60 bg-white/75 p-5 shadow-sm backdrop-blur-md">
+    <div className="glass-card p-5">
       <div className="flex items-start justify-between gap-3">
         <div>
           <p className="text-sm font-medium text-slate-600">{label}</p>
-          <p className="mt-2 text-2xl font-semibold tabular-nums text-slate-900">
+          <p className="mt-2 text-2xl font-semibold tabular-nums text-slate-100">
             <AnimatedCounter value={value} currency={currency} />
           </p>
         </div>
@@ -114,9 +116,9 @@ export default async function OrgDashboardPage({
 
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div>
-          <h1 className="text-2xl font-semibold text-slate-900">Welcome to {organization.name}</h1>
-          <div className="mt-2 flex flex-wrap items-center gap-2 text-sm text-slate-600">
-            <span className="inline-flex rounded-full bg-slate-100 px-2 py-1 text-xs font-medium text-slate-700">
+          <h1 className="text-2xl font-semibold text-slate-100">Welcome to {organization.name}</h1>
+          <div className="mt-2 flex flex-wrap items-center gap-2 text-sm text-slate-300">
+            <span className="inline-flex rounded-full bg-white/10 px-2 py-1 text-xs font-medium text-slate-200">
               {organization.plan}
             </span>
             <span>Role: {role}</span>
@@ -124,15 +126,15 @@ export default async function OrgDashboardPage({
         </div>
         {hasInvoices ? (
           <div className="flex flex-wrap items-center gap-2 text-sm">
-            <span className="font-medium text-slate-600">Currency:</span>
+            <span className="font-medium text-slate-300">Currency:</span>
             {data.currencies.map((c) => (
               <Link
                 key={c}
                 href={`/${params.orgSlug}/dashboard?currency=${c}`}
                 className={`rounded-md border px-3 py-1 ${
                   c === currency
-                    ? "border-indigo-600 bg-indigo-600 text-white"
-                    : "border-slate-300 text-slate-700 hover:bg-slate-50"
+                    ? "border-indigo-500 bg-indigo-500 text-white"
+                    : "border-white/10 bg-white/5 text-slate-300 hover:bg-white/10"
                 }`}
               >
                 {c}
@@ -143,11 +145,11 @@ export default async function OrgDashboardPage({
       </div>
 
       {!hasInvoices ? (
-        <div className="rounded-xl border border-dashed border-slate-300 bg-white p-10 text-center">
-          <p className="text-sm text-slate-600">No invoices yet.</p>
+        <div className="rounded-xl border border-dashed border-white/15 bg-slate-900/50 p-10 text-center backdrop-blur-xl">
+          <p className="text-sm text-slate-300">No invoices yet.</p>
           <Link
             href={`/${params.orgSlug}/invoices/new`}
-            className="mt-4 inline-flex rounded-md bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700"
+            className="mt-4 inline-flex rounded-md bg-indigo-500 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-400"
           >
             Create your first invoice
           </Link>
@@ -162,7 +164,7 @@ export default async function OrgDashboardPage({
                 currency={currency}
                 caption="paid invoices"
                 icon={DollarSign}
-                tint="bg-emerald-50 text-emerald-600"
+                tint="bg-emerald-500/15 text-emerald-300"
                 delta={
                   <DeltaBadge
                     current={data.comparisons.revenue.current}
@@ -178,7 +180,7 @@ export default async function OrgDashboardPage({
                 currency={currency}
                 caption={`${data.pendingCount} invoice(s)`}
                 icon={Clock}
-                tint="bg-amber-50 text-amber-600"
+                tint="bg-amber-500/15 text-amber-300"
                 delta={
                   <DeltaBadge
                     current={data.comparisons.pending.current}
@@ -195,7 +197,7 @@ export default async function OrgDashboardPage({
                 currency={currency}
                 caption={`${data.overdueCount} invoice(s)`}
                 icon={AlertTriangle}
-                tint="bg-rose-50 text-rose-600"
+                tint="bg-rose-500/15 text-rose-300"
                 delta={
                   <DeltaBadge
                     current={data.comparisons.overdue.current}
@@ -208,26 +210,26 @@ export default async function OrgDashboardPage({
           </FadeInStagger>
 
           <FadeInStagger className="grid gap-4 lg:grid-cols-12">
-            <FadeInItem className="rounded-xl border border-white/60 bg-white/75 p-5 shadow-sm backdrop-blur-md lg:col-span-8">
-              <h2 className="text-sm font-semibold text-slate-800">Revenue last 6 months</h2>
+            <FadeInItem className="glass-card p-5 lg:col-span-8">
+              <h2 className="text-sm font-semibold text-slate-100">Revenue last 6 months</h2>
               <div className="mt-3">
                 <RevenueChart data={data.monthlyRevenue} currency={currency} />
               </div>
             </FadeInItem>
-            <FadeInItem className="rounded-xl border border-white/60 bg-white/75 p-5 shadow-sm backdrop-blur-md lg:col-span-4">
-              <h2 className="text-sm font-semibold text-slate-800">Invoice status</h2>
+            <FadeInItem className="glass-card p-5 lg:col-span-4">
+              <h2 className="text-sm font-semibold text-slate-100">Invoice status</h2>
               <div className="mt-3">
                 <StatusDonut data={data.statusBreakdown} currency={currency} />
               </div>
             </FadeInItem>
           </FadeInStagger>
 
-          <div className="rounded-xl border border-white/60 bg-white/75 shadow-sm backdrop-blur-md">
-            <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4">
-              <h2 className="text-sm font-semibold text-slate-800">Recent invoices</h2>
+          <div className="glass-card">
+            <div className="flex items-center justify-between border-b border-white/10 px-5 py-4">
+              <h2 className="text-sm font-semibold text-slate-100">Recent invoices</h2>
               <Link
                 href={`/${params.orgSlug}/invoices`}
-                className="text-sm font-medium text-indigo-600 hover:text-indigo-700"
+                className="text-sm font-medium text-indigo-300 hover:text-indigo-200"
               >
                 View all
               </Link>
@@ -237,7 +239,7 @@ export default async function OrgDashboardPage({
             ) : (
               <div className="overflow-x-auto">
                 <table className="min-w-full text-left text-sm">
-                  <thead className="bg-slate-50 text-slate-600">
+                  <thead className="bg-white/5 text-slate-300">
                     <tr>
                       <th className="px-5 py-2.5 font-medium">Invoice</th>
                       <th className="px-5 py-2.5 font-medium">Project</th>
@@ -248,33 +250,33 @@ export default async function OrgDashboardPage({
                   </thead>
                   <tbody>
                     {data.recentInvoices.map((inv) => (
-                      <tr key={inv.id} className="border-t border-slate-100">
+                      <tr key={inv.id} className="border-t border-white/10">
                         <td className="px-5 py-3">
                           <div className="flex items-center gap-3">
-                            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-indigo-50 text-xs font-semibold text-indigo-700">
+                            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-indigo-500/20 text-xs font-semibold text-indigo-200">
                               {initials(inv.clientName)}
                             </span>
                             <div className="min-w-0">
                               <Link
                                 href={`/${params.orgSlug}/invoices/${inv.id}`}
-                                className="block truncate font-medium text-slate-900 hover:text-indigo-600"
+                                className="block truncate font-medium text-slate-100 hover:text-indigo-300"
                               >
                                 {inv.number}
                               </Link>
-                              <span className="block truncate text-xs text-slate-500">
+                              <span className="block truncate text-xs text-slate-400">
                                 {inv.clientName}
                               </span>
                             </div>
                           </div>
                         </td>
-                        <td className="px-5 py-3 text-slate-700">{inv.projectName ?? "—"}</td>
-                        <td className="px-5 py-3 font-medium tabular-nums text-slate-900">
+                        <td className="px-5 py-3 text-slate-300">{inv.projectName ?? "—"}</td>
+                        <td className="px-5 py-3 font-medium tabular-nums text-slate-100">
                           {formatMoney(inv.total, inv.currency)}
                         </td>
                         <td className="px-5 py-3">
                           <span
                             className={`inline-flex rounded-full border px-2 py-0.5 text-xs font-medium ${
-                              statusStyles[inv.status] ?? "border-slate-200 bg-slate-100 text-slate-700"
+                              statusStyles[inv.status] ?? "border-white/15 bg-white/10 text-slate-300"
                             }`}
                           >
                             {inv.status}
@@ -283,7 +285,7 @@ export default async function OrgDashboardPage({
                         <td className="px-5 py-3 text-right">
                           <Link
                             href={`/${params.orgSlug}/invoices/${inv.id}`}
-                            className="inline-flex items-center text-slate-500 hover:text-indigo-600"
+                            className="inline-flex items-center text-slate-400 hover:text-indigo-300"
                             aria-label={`View invoice ${inv.number}`}
                           >
                             <ChevronRight className="h-4 w-4" />

@@ -9,8 +9,8 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        background: "#f8fafc",
-        foreground: "#111827",
+        background: "#020617",
+        foreground: "#f1f5f9",
       },
     },
   },

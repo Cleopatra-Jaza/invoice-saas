@@ -18,9 +18,9 @@ export default function EmailInvoiceButton({
   );
 
   return (
-    <div className="rounded-lg border border-slate-200 bg-white p-4">
+    <div className="rounded-lg border border-white/10 bg-slate-900/60 p-4">
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-sm text-gray-900">Send to {clientEmail}</p>
+        <p className="text-sm text-slate-100">Send to {clientEmail}</p>
         <button
           type="button"
           disabled={pending}
@@ -43,7 +43,7 @@ export default function EmailInvoiceButton({
       {message ? (
         <p
           className={`mt-2 text-sm ${
-            message.type === "error" ? "text-red-600" : "text-green-700"
+            message.type === "error" ? "text-rose-300" : "text-emerald-300"
           }`}
         >
           {message.text}

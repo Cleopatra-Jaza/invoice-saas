@@ -62,30 +62,30 @@ export default function LoginForm({ callbackUrl }: { callbackUrl?: string }) {
   return (
     <form onSubmit={onSubmit} className="space-y-4">
       <div>
-        <label className="block text-sm font-medium text-gray-800">Email</label>
+        <label className="block text-sm font-medium text-slate-300">Email</label>
         <input
           type="email"
           required
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          className="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-slate-500"
+          className="mt-1 w-full rounded-md border border-white/10 bg-white/5 px-3 py-2 text-sm text-slate-100 placeholder:text-slate-400 outline-none focus:border-indigo-400"
         />
       </div>
       <div>
-        <label className="block text-sm font-medium text-gray-800">Password</label>
+        <label className="block text-sm font-medium text-slate-300">Password</label>
         <input
           type="password"
           required
           value={password}
           onChange={(e) => setPassword(e.target.value)}
-          className="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-slate-500"
+          className="mt-1 w-full rounded-md border border-white/10 bg-white/5 px-3 py-2 text-sm text-slate-100 placeholder:text-slate-400 outline-none focus:border-indigo-400"
         />
       </div>
-      {error ? <p className="text-sm text-red-600">{error}</p> : null}
+      {error ? <p className="text-sm text-rose-300">{error}</p> : null}
       <button
         type="submit"
         disabled={loading || demoLoading}
-        className="w-full rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-800 disabled:opacity-60"
+        className="w-full rounded-md bg-indigo-500 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-400 disabled:opacity-60"
       >
         {loading ? "Signing in..." : "Sign in"}
       </button>
@@ -94,14 +94,14 @@ export default function LoginForm({ callbackUrl }: { callbackUrl?: string }) {
           type="button"
           onClick={tryDemo}
           disabled={loading || demoLoading}
-          className="w-full rounded-md border border-slate-300 px-4 py-2 text-sm font-medium text-gray-900 hover:bg-slate-50 disabled:opacity-60"
+          className="w-full rounded-md border border-white/10 bg-white/5 px-4 py-2 text-sm font-medium text-slate-100 hover:bg-white/10 disabled:opacity-60"
         >
           {demoLoading ? "Signing in..." : "Try the demo"}
         </button>
       ) : null}
-      <p className="text-sm text-gray-700">
+      <p className="text-sm text-slate-300">
         No account?{" "}
-        <Link href="/signup" className="font-medium text-slate-900 underline">
+        <Link href="/signup" className="font-medium text-indigo-300 underline">
           Sign up
         </Link>
       </p>

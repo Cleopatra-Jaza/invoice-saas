@@ -2,10 +2,10 @@ import SignupForm from "./SignupForm";
 
 export default function SignupPage() {
   return (
-    <main className="flex min-h-screen items-center justify-center bg-slate-50 px-4">
-      <div className="w-full max-w-md rounded-lg border border-slate-200 bg-white p-6 shadow-sm">
-        <h1 className="text-2xl font-semibold text-slate-900">Create your account</h1>
-        <p className="mt-2 text-sm text-gray-700">Start with your organization workspace.</p>
+    <main className="flex min-h-screen items-center justify-center px-4">
+      <div className="glass-card w-full max-w-md p-6">
+        <h1 className="text-2xl font-semibold text-slate-100">Create your account</h1>
+        <p className="mt-2 text-sm text-slate-300">Start with your organization workspace.</p>
         <div className="mt-6">
           <SignupForm />
         </div>

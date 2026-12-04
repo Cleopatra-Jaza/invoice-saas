@@ -6,10 +6,10 @@ export default function LoginPage({
   searchParams: { callbackUrl?: string };
 }) {
   return (
-    <main className="flex min-h-screen items-center justify-center bg-slate-50 px-4">
-      <div className="w-full max-w-md rounded-lg border border-slate-200 bg-white p-6 shadow-sm">
-        <h1 className="text-2xl font-semibold text-slate-900">Log in</h1>
-        <p className="mt-2 text-sm text-gray-700">Access your InvoiceFlow workspace.</p>
+    <main className="flex min-h-screen items-center justify-center px-4">
+      <div className="glass-card w-full max-w-md p-6">
+        <h1 className="text-2xl font-semibold text-slate-100">Log in</h1>
+        <p className="mt-2 text-sm text-slate-300">Access your InvoiceFlow workspace.</p>
         <div className="mt-6">
           <LoginForm callbackUrl={searchParams.callbackUrl} />
         </div>

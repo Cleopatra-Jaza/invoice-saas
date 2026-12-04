@@ -74,19 +74,19 @@ export default function AiAssistantWidget({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 24, scale: 0.96 }}
             transition={{ duration: 0.22, ease: "easeOut" }}
-            className="fixed bottom-20 right-6 z-50 flex h-[32rem] w-80 flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl sm:w-96"
+            className="fixed bottom-20 right-6 z-50 flex h-[32rem] w-80 flex-col overflow-hidden rounded-2xl border border-white/10 bg-slate-900/75 shadow-2xl backdrop-blur-xl sm:w-96"
             role="dialog"
             aria-label="InvoiceFlow AI"
           >
-            <div className="flex items-center justify-between border-b border-slate-200 px-4 py-3">
+            <div className="flex items-center justify-between border-b border-white/10 px-4 py-3">
               <div className="flex items-center gap-2">
-                <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-600 text-white">
+                <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-500 text-white">
                   <Sparkles className="h-4 w-4" />
                 </span>
                 <div>
-                  <p className="text-sm font-semibold text-slate-900">InvoiceFlow AI</p>
-                  <p className="flex items-center gap-1 text-xs text-slate-500">
-                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                  <p className="text-sm font-semibold text-slate-100">InvoiceFlow AI</p>
+                  <p className="flex items-center gap-1 text-xs text-slate-400">
+                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
                     Workspace Copilot
                   </p>
                 </div>
@@ -94,7 +94,7 @@ export default function AiAssistantWidget({
               <button
                 type="button"
                 onClick={() => setOpen(false)}
-                className="rounded-md p-1.5 text-slate-500 hover:bg-slate-100"
+                className="rounded-md p-1.5 text-slate-300 hover:bg-white/10"
                 aria-label="Close assistant"
               >
                 <X className="h-4 w-4" />
@@ -110,8 +110,8 @@ export default function AiAssistantWidget({
                   <div
                     className={`max-w-[85%] whitespace-pre-wrap rounded-2xl px-3 py-2 text-sm ${
                       message.role === "user"
-                        ? "bg-indigo-600 text-white"
-                        : "bg-slate-100 text-slate-800"
+                        ? "bg-indigo-500 text-white"
+                        : "bg-white/5 text-slate-100"
                     }`}
                   >
                     {message.content}
@@ -120,7 +120,7 @@ export default function AiAssistantWidget({
               ))}
               {loading ? (
                 <div className="flex justify-start">
-                  <div className="flex items-center gap-1 rounded-2xl bg-slate-100 px-3 py-2.5">
+                  <div className="flex items-center gap-1 rounded-2xl bg-white/5 px-3 py-2.5">
                     <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-slate-400 [animation-delay:-0.2s]" />
                     <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-slate-400 [animation-delay:-0.1s]" />
                     <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-slate-400" />
@@ -130,13 +130,13 @@ export default function AiAssistantWidget({
             </div>
 
             {messages.length <= 1 ? (
-              <div className="flex flex-wrap gap-2 border-t border-slate-100 px-4 py-2">
+              <div className="flex flex-wrap gap-2 border-t border-white/10 px-4 py-2">
                 {STARTERS.map((starter) => (
                   <button
                     key={starter}
                     type="button"
                     onClick={() => void send(starter)}
-                    className="rounded-full border border-slate-200 bg-white px-3 py-1 text-xs text-slate-700 transition hover:border-indigo-300 hover:text-indigo-700"
+                    className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-slate-200 transition hover:border-indigo-400/60 hover:text-white"
                   >
                     {starter}
                   </button>
@@ -144,18 +144,21 @@ export default function AiAssistantWidget({
               </div>
             ) : null}
 
-            <form onSubmit={onSubmit} className="flex items-center gap-2 border-t border-slate-200 p-3">
+            <form
+              onSubmit={onSubmit}
+              className="flex items-center gap-2 border-t border-white/10 p-3"
+            >
               <input
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 placeholder={`Ask about ${orgName}...`}
-                className="h-10 flex-1 rounded-lg border border-slate-300 px-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-400 focus:outline-none"
+                className="h-10 flex-1 rounded-lg border border-white/10 bg-white/5 px-3 text-sm text-slate-100 placeholder:text-slate-400 focus:border-indigo-400 focus:outline-none"
                 aria-label="Message InvoiceFlow AI"
               />
               <button
                 type="submit"
                 disabled={loading || !input.trim()}
-                className="flex h-10 w-10 items-center justify-center rounded-lg bg-indigo-600 text-white transition hover:bg-indigo-700 disabled:opacity-50"
+                className="flex h-10 w-10 items-center justify-center rounded-lg bg-indigo-500 text-white transition hover:bg-indigo-400 disabled:opacity-50"
                 aria-label="Send message"
               >
                 <Send className="h-4 w-4" />
@@ -170,7 +173,7 @@ export default function AiAssistantWidget({
         onClick={() => setOpen((v) => !v)}
         whileHover={{ scale: 1.05 }}
         whileTap={{ scale: 0.95 }}
-        className="fixed bottom-6 right-6 z-50 flex items-center gap-2 rounded-full bg-indigo-600 px-4 py-3 text-white shadow-lg transition hover:bg-indigo-700"
+        className="fixed bottom-6 right-6 z-50 flex items-center gap-2 rounded-full bg-indigo-500 px-4 py-3 text-white shadow-lg shadow-indigo-500/30 transition hover:bg-indigo-400"
         aria-label={open ? "Close InvoiceFlow AI" : "Open InvoiceFlow AI"}
       >
         {open ? <X className="h-5 w-5" /> : <Sparkles className="h-5 w-5" />}

@@ -36,8 +36,8 @@ export default async function EditInvoicePage({
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-semibold text-slate-900">Edit invoice {invoice.number}</h1>
-        <Link href={`/${params.orgSlug}/invoices/${invoice.id}`} className="text-sm text-gray-900 hover:underline">
+        <h1 className="text-2xl font-semibold text-slate-100">Edit invoice {invoice.number}</h1>
+        <Link href={`/${params.orgSlug}/invoices/${invoice.id}`} className="text-sm text-slate-100 hover:underline">
           Back to invoice
         </Link>
       </div>

@@ -57,13 +57,13 @@ export default function InvoiceStatusActions({
             type="button"
             disabled={pending}
             onClick={() => run(revertToDraft)}
-            className="rounded-md border border-slate-300 px-3 py-1.5 text-sm text-gray-900 hover:bg-slate-50 disabled:opacity-60"
+            className="rounded-md border border-white/10 px-3 py-1.5 text-sm text-slate-100 hover:bg-slate-900/50 disabled:opacity-60"
           >
             Revert to draft
           </button>
         ) : null}
       </div>
-      {message ? <span className="text-xs text-red-600">{message}</span> : null}
+      {message ? <span className="text-xs text-rose-300">{message}</span> : null}
     </div>
   );
 }

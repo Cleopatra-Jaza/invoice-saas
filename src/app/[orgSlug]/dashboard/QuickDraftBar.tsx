@@ -27,7 +27,7 @@ export default function QuickDraftBar({ orgSlug }: { orgSlug: string }) {
   return (
     <form
       onSubmit={submit}
-      className="rounded-2xl border border-indigo-500/30 bg-gradient-to-r from-slate-900 via-slate-900 to-indigo-700 p-5 shadow-sm"
+      className="rounded-2xl border border-white/10 bg-slate-900/60 p-5 shadow-[0_8px_32px_rgba(0,0,0,0.4)] backdrop-blur-xl"
     >
       <div className="flex items-center gap-2">
         <Sparkles className="h-4 w-4 text-indigo-300" />
@@ -41,13 +41,13 @@ export default function QuickDraftBar({ orgSlug }: { orgSlug: string }) {
           value={value}
           onChange={(e) => setValue(e.target.value)}
           placeholder="Acme Corp - Website Redesign $2500"
-          className="h-11 flex-1 rounded-lg border border-white/20 bg-white/10 px-3.5 text-sm text-white placeholder:text-slate-300 focus:border-indigo-300 focus:outline-none"
+          className="h-11 flex-1 rounded-lg border border-white/10 bg-white/5 px-3.5 text-sm text-slate-100 placeholder:text-slate-400 focus:border-indigo-400 focus:outline-none"
           aria-label="Quick invoice draft"
         />
         <button
           type="submit"
           disabled={loading}
-          className="inline-flex h-11 items-center justify-center gap-1.5 rounded-lg bg-white px-4 text-sm font-semibold text-indigo-700 shadow-sm transition hover:bg-indigo-50 disabled:opacity-70"
+          className="inline-flex h-11 items-center justify-center gap-1.5 rounded-lg bg-indigo-500 px-4 text-sm font-semibold text-white shadow-lg shadow-indigo-500/25 transition hover:bg-indigo-400 disabled:opacity-70"
         >
           {loading ? "Generating..." : "Create Draft"}
           {loading ? (

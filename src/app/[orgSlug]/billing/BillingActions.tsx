@@ -11,7 +11,7 @@ function SubmitButton({ label }: { label: string }) {
     <button
       type="submit"
       disabled={pending}
-      className="rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-800 disabled:opacity-60"
+      className="rounded-md bg-indigo-500 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-400 disabled:opacity-60"
     >
       {pending ? "Redirecting..." : label}
     </button>
@@ -29,7 +29,7 @@ export default function BillingActions({
   return (
     <form action={formAction} className="space-y-2">
       <SubmitButton label={label} />
-      {state.error ? <p className="text-sm text-red-600">{state.error}</p> : null}
+      {state.error ? <p className="text-sm text-rose-300">{state.error}</p> : null}
     </form>
   );
 }

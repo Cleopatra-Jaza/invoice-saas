@@ -15,8 +15,8 @@ export default async function NewProjectPage({ params }: { params: { orgSlug: st
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-semibold text-slate-900">New project</h1>
-        <Link href={`/${params.orgSlug}/projects`} className="text-sm text-gray-900 hover:underline">Back to projects</Link>
+        <h1 className="text-2xl font-semibold text-slate-100">New project</h1>
+        <Link href={`/${params.orgSlug}/projects`} className="text-sm text-slate-100 hover:underline">Back to projects</Link>
       </div>
       <ProjectForm action={action} clients={clients} submitLabel="Create project" />
     </div>

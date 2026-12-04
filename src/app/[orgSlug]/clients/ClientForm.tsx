@@ -20,7 +20,7 @@ function SubmitButton({ label }: { label: string }) {
     <button
       type="submit"
       disabled={pending}
-      className="rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-800 disabled:opacity-60"
+      className="rounded-md bg-indigo-500 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-400 disabled:opacity-60"
     >
       {pending ? "Saving..." : label}
     </button>
@@ -47,46 +47,46 @@ export default function ClientForm({
   };
 
   return (
-    <form action={formAction} className="space-y-4 rounded-lg border border-slate-200 bg-white p-6">
-      {state.message ? <p className="text-sm text-red-600">{state.message}</p> : null}
+    <form action={formAction} className="space-y-4 rounded-lg border border-white/10 bg-slate-900/60 p-6">
+      {state.message ? <p className="text-sm text-rose-300">{state.message}</p> : null}
       <div>
-        <label className="block text-sm font-medium text-gray-800">Name *</label>
+        <label className="block text-sm font-medium text-slate-200">Name *</label>
         <input
           name="name"
           required
           defaultValue={values.name}
-          className="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 text-sm"
+          className="mt-1 w-full rounded-md border border-white/10 bg-white/5 px-3 py-2 text-sm text-slate-100 placeholder:text-slate-400"
         />
-        {state.errors?.name ? <p className="mt-1 text-sm text-red-600">{state.errors.name[0]}</p> : null}
+        {state.errors?.name ? <p className="mt-1 text-sm text-rose-300">{state.errors.name[0]}</p> : null}
       </div>
       <div>
-        <label className="block text-sm font-medium text-gray-800">Email *</label>
+        <label className="block text-sm font-medium text-slate-200">Email *</label>
         <input
           name="email"
           type="email"
           required
           defaultValue={values.email}
-          className="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 text-sm"
+          className="mt-1 w-full rounded-md border border-white/10 bg-white/5 px-3 py-2 text-sm text-slate-100 placeholder:text-slate-400"
         />
-        {state.errors?.email ? <p className="mt-1 text-sm text-red-600">{state.errors.email[0]}</p> : null}
+        {state.errors?.email ? <p className="mt-1 text-sm text-rose-300">{state.errors.email[0]}</p> : null}
       </div>
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
-          <label className="block text-sm font-medium text-gray-800">Phone</label>
-          <input name="phone" defaultValue={values.phone} className="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 text-sm" />
+          <label className="block text-sm font-medium text-slate-200">Phone</label>
+          <input name="phone" defaultValue={values.phone} className="mt-1 w-full rounded-md border border-white/10 bg-white/5 px-3 py-2 text-sm text-slate-100 placeholder:text-slate-400" />
         </div>
         <div>
-          <label className="block text-sm font-medium text-gray-800">Company</label>
-          <input name="company" defaultValue={values.company} className="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 text-sm" />
+          <label className="block text-sm font-medium text-slate-200">Company</label>
+          <input name="company" defaultValue={values.company} className="mt-1 w-full rounded-md border border-white/10 bg-white/5 px-3 py-2 text-sm text-slate-100 placeholder:text-slate-400" />
         </div>
       </div>
       <div>
-        <label className="block text-sm font-medium text-gray-800">Address</label>
-        <input name="address" defaultValue={values.address} className="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 text-sm" />
+        <label className="block text-sm font-medium text-slate-200">Address</label>
+        <input name="address" defaultValue={values.address} className="mt-1 w-full rounded-md border border-white/10 bg-white/5 px-3 py-2 text-sm text-slate-100 placeholder:text-slate-400" />
       </div>
       <div>
-        <label className="block text-sm font-medium text-gray-800">Notes</label>
-        <textarea name="notes" defaultValue={values.notes} rows={4} className="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 text-sm" />
+        <label className="block text-sm font-medium text-slate-200">Notes</label>
+        <textarea name="notes" defaultValue={values.notes} rows={4} className="mt-1 w-full rounded-md border border-white/10 bg-white/5 px-3 py-2 text-sm text-slate-100 placeholder:text-slate-400" />
       </div>
       <SubmitButton label={submitLabel} />
     </form>

@@ -24,8 +24,8 @@ export default async function EditClientPage({
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-semibold text-slate-900">Edit client</h1>
-        <Link href={`/${params.orgSlug}/clients`} className="text-sm text-gray-900 hover:underline">
+        <h1 className="text-2xl font-semibold text-slate-100">Edit client</h1>
+        <Link href={`/${params.orgSlug}/clients`} className="text-sm text-slate-100 hover:underline">
           Back to clients
         </Link>
       </div>

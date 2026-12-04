@@ -73,7 +73,7 @@ function InvoicePreview({
   const issueDate = new Date().toISOString().slice(0, 10);
 
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-8 shadow-lg">
+    <div className="rounded-xl border border-white/10 bg-slate-900/60 p-8 shadow-lg">
       <div className="mb-5 h-1.5 w-full rounded-full" style={{ backgroundColor: accentColor }} />
       <div className="flex items-start justify-between gap-4">
         <div>
@@ -91,7 +91,7 @@ function InvoicePreview({
       <div className="mt-6 grid grid-cols-2 gap-4 text-sm">
         <div>
           <p className="text-xs font-medium uppercase tracking-wide text-slate-400">Bill to</p>
-          <p className="mt-1 font-medium text-slate-900">{client?.name ?? "Select a client"}</p>
+          <p className="mt-1 font-medium text-slate-100">{client?.name ?? "Select a client"}</p>
           {client?.company ? <p className="text-slate-600">{client.company}</p> : null}
           {client?.email ? <p className="text-slate-600">{client.email}</p> : null}
           {client?.address ? (
@@ -105,7 +105,7 @@ function InvoicePreview({
       </div>
 
       <table className="mt-6 w-full text-left text-sm">
-        <thead className="border-b border-slate-200 text-slate-500">
+        <thead className="border-b border-white/10 text-slate-500">
           <tr>
             <th className="py-2 font-medium">Description</th>
             <th className="py-2 text-right font-medium">Qty</th>
@@ -121,7 +121,7 @@ function InvoicePreview({
               <td className="py-2 text-right tabular-nums text-slate-600">
                 {formatMoney(item.unitPrice, currency)}
               </td>
-              <td className="py-2 text-right tabular-nums text-slate-900">
+              <td className="py-2 text-right tabular-nums text-slate-100">
                 {formatMoney(item.quantity * item.unitPrice, currency)}
               </td>
             </tr>
@@ -138,7 +138,7 @@ function InvoicePreview({
           <span>VAT ({Number(taxRate) || 0}%)</span>
           <span className="tabular-nums">{formatMoney(totals.tax, currency)}</span>
         </div>
-        <div className="flex justify-between border-t border-slate-200 pt-1 text-base font-semibold text-slate-900">
+        <div className="flex justify-between border-t border-white/10 pt-1 text-base font-semibold text-slate-100">
           <span>Total</span>
           <span className="tabular-nums">{formatMoney(totals.total, currency)}</span>
         </div>
@@ -192,9 +192,9 @@ export default function InvoiceForm({
 
   if (clients.length === 0) {
     return (
-      <div className="rounded-lg border border-slate-200 bg-white p-6 text-sm text-slate-900">
+      <div className="rounded-lg border border-white/10 bg-slate-900/60 p-6 text-sm text-slate-100">
         No clients yet.{" "}
-        <Link href={`/${orgSlug}/clients/new`} className="font-medium text-slate-900 underline">
+        <Link href={`/${orgSlug}/clients/new`} className="font-medium text-slate-100 underline">
           Create a client first
         </Link>
         .
@@ -261,8 +261,8 @@ export default function InvoiceForm({
     <>
       {state.error === "LIMIT_REACHED" ? (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
-          <div className="w-full max-w-md rounded-lg bg-white p-6 shadow-lg">
-            <h2 className="text-lg font-semibold text-slate-900">Upgrade to PRO</h2>
+          <div className="w-full max-w-md rounded-lg bg-slate-900/60 p-6 shadow-lg">
+            <h2 className="text-lg font-semibold text-slate-100">Upgrade to PRO</h2>
             <p className="mt-2 text-sm text-slate-700">
               The FREE plan includes 5 invoices per month. Upgrade to PRO for unlimited invoices.
             </p>
@@ -271,7 +271,7 @@ export default function InvoiceForm({
               <button
                 type="button"
                 onClick={() => window.location.reload()}
-                className="rounded-md border border-slate-300 px-3 py-2 text-sm text-slate-900 hover:bg-slate-50"
+                className="rounded-md border border-white/10 px-3 py-2 text-sm text-slate-100 hover:bg-slate-900/50"
               >
                 Close
               </button>
@@ -286,7 +286,7 @@ export default function InvoiceForm({
         </div>
       ) : null}
       {state.message && state.error !== "LIMIT_REACHED" ? (
-        <p className="text-sm text-red-600">{state.message}</p>
+        <p className="text-sm text-rose-300">{state.message}</p>
       ) : null}
     </>
   );
@@ -302,7 +302,7 @@ export default function InvoiceForm({
             value={aiPrompt}
             onChange={(e) => setAiPrompt(e.target.value)}
             placeholder="Acme Corp - 10 hours React dev at $90/hr and UI audit $500, 20% VAT"
-            className="h-10 flex-1 rounded-md border border-slate-300 px-3 text-sm"
+            className="h-10 flex-1 rounded-md border border-white/10 px-3 text-sm"
           />
           <button
             type="button"
@@ -318,7 +318,7 @@ export default function InvoiceForm({
             {aiLoading ? "Generating..." : "Generate with AI"}
           </button>
         </div>
-        {aiError ? <p className="mt-2 text-sm text-red-600">{aiError}</p> : null}
+        {aiError ? <p className="mt-2 text-sm text-rose-300">{aiError}</p> : null}
       </div>
 
       <div>
@@ -335,7 +335,7 @@ export default function InvoiceForm({
                 className={`inline-flex items-center gap-2 rounded-lg border px-3 py-1.5 text-sm transition ${
                   active
                     ? "border-indigo-500 bg-indigo-50 text-indigo-700"
-                    : "border-slate-300 text-slate-700 hover:bg-slate-50"
+                    : "border-white/10 text-slate-700 hover:bg-slate-900/50"
                 }`}
               >
                 <span
@@ -355,7 +355,7 @@ export default function InvoiceForm({
           <select
             value={clientId}
             onChange={(e) => onClientChange(e.target.value)}
-            className="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 text-sm"
+            className="mt-1 w-full rounded-md border border-white/10 bg-white/5 px-3 py-2 text-sm text-slate-100 placeholder:text-slate-400"
             required
           >
             {clients.map((c) => (
@@ -365,7 +365,7 @@ export default function InvoiceForm({
             ))}
           </select>
           {state.errors?.clientId ? (
-            <p className="mt-1 text-sm text-red-600">{state.errors.clientId[0]}</p>
+            <p className="mt-1 text-sm text-rose-300">{state.errors.clientId[0]}</p>
           ) : null}
         </div>
         <div>
@@ -373,7 +373,7 @@ export default function InvoiceForm({
           <select
             value={projectId}
             onChange={(e) => setProjectId(e.target.value)}
-            className="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 text-sm"
+            className="mt-1 w-full rounded-md border border-white/10 bg-white/5 px-3 py-2 text-sm text-slate-100 placeholder:text-slate-400"
           >
             <option value="">No project</option>
             {visibleProjects.map((p) => (
@@ -383,7 +383,7 @@ export default function InvoiceForm({
             ))}
           </select>
           {state.errors?.projectId ? (
-            <p className="mt-1 text-sm text-red-600">{state.errors.projectId[0]}</p>
+            <p className="mt-1 text-sm text-rose-300">{state.errors.projectId[0]}</p>
           ) : null}
         </div>
         <div>
@@ -392,11 +392,11 @@ export default function InvoiceForm({
             type="date"
             value={dueDate}
             onChange={(e) => setDueDate(e.target.value)}
-            className="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 text-sm"
+            className="mt-1 w-full rounded-md border border-white/10 bg-white/5 px-3 py-2 text-sm text-slate-100 placeholder:text-slate-400"
             required
           />
           {state.errors?.dueDate ? (
-            <p className="mt-1 text-sm text-red-600">{state.errors.dueDate[0]}</p>
+            <p className="mt-1 text-sm text-rose-300">{state.errors.dueDate[0]}</p>
           ) : null}
         </div>
         <div>
@@ -404,7 +404,7 @@ export default function InvoiceForm({
           <select
             value={currency}
             onChange={(e) => setCurrency(e.target.value)}
-            className="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 text-sm"
+            className="mt-1 w-full rounded-md border border-white/10 bg-white/5 px-3 py-2 text-sm text-slate-100 placeholder:text-slate-400"
           >
             <option value="USD">USD</option>
             <option value="GBP">GBP</option>
@@ -417,7 +417,7 @@ export default function InvoiceForm({
               type="checkbox"
               checked={vatEnabled}
               onChange={toggleVat}
-              className="h-4 w-4 rounded border-slate-300"
+              className="h-4 w-4 rounded border-white/10"
             />
             Apply VAT
           </label>
@@ -429,10 +429,10 @@ export default function InvoiceForm({
             value={taxRate}
             onChange={(e) => setTaxRate(Number(e.target.value))}
             disabled={!vatEnabled}
-            className="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 text-sm disabled:bg-slate-100 disabled:text-slate-400"
+            className="mt-1 w-full rounded-md border border-white/10 px-3 py-2 text-sm disabled:bg-white/10 disabled:text-slate-400"
           />
           {state.errors?.taxRate ? (
-            <p className="mt-1 text-sm text-red-600">{state.errors.taxRate[0]}</p>
+            <p className="mt-1 text-sm text-rose-300">{state.errors.taxRate[0]}</p>
           ) : null}
         </div>
       </div>
@@ -449,7 +449,7 @@ export default function InvoiceForm({
           </button>
         </div>
         {state.errors?.items ? (
-          <p className="mt-1 text-sm text-red-600">{state.errors.items[0]}</p>
+          <p className="mt-1 text-sm text-rose-300">{state.errors.items[0]}</p>
         ) : null}
         <div className="mt-2 space-y-3">
           {items.map((item, idx) => {
@@ -457,14 +457,14 @@ export default function InvoiceForm({
             return (
               <div
                 key={idx}
-                className="grid gap-2 rounded-md border border-slate-200 p-3 sm:grid-cols-12"
+                className="grid gap-2 rounded-md border border-white/10 p-3 sm:grid-cols-12"
               >
                 <div className="sm:col-span-5">
                   <label className="block text-xs text-slate-600">Description</label>
                   <input
                     value={item.description}
                     onChange={(e) => updateItem(idx, { description: e.target.value })}
-                    className="mt-1 w-full rounded-md border border-slate-300 px-2 py-1.5 text-sm"
+                    className="mt-1 w-full rounded-md border border-white/10 px-2 py-1.5 text-sm"
                     required
                   />
                 </div>
@@ -476,7 +476,7 @@ export default function InvoiceForm({
                     step="0.01"
                     value={item.quantity}
                     onChange={(e) => updateItem(idx, { quantity: Number(e.target.value) })}
-                    className="mt-1 w-full rounded-md border border-slate-300 px-2 py-1.5 text-sm"
+                    className="mt-1 w-full rounded-md border border-white/10 px-2 py-1.5 text-sm"
                     required
                   />
                 </div>
@@ -488,13 +488,13 @@ export default function InvoiceForm({
                     step="0.01"
                     value={item.unitPrice}
                     onChange={(e) => updateItem(idx, { unitPrice: Number(e.target.value) })}
-                    className="mt-1 w-full rounded-md border border-slate-300 px-2 py-1.5 text-sm"
+                    className="mt-1 w-full rounded-md border border-white/10 px-2 py-1.5 text-sm"
                     required
                   />
                 </div>
                 <div className="sm:col-span-2">
                   <label className="block text-xs text-slate-600">Amount</label>
-                  <div className="mt-1 rounded-md bg-slate-50 px-2 py-1.5 text-sm tabular-nums text-slate-800">
+                  <div className="mt-1 rounded-md bg-slate-900/50 px-2 py-1.5 text-sm tabular-nums text-slate-800">
                     {formatMoney(line, currency)}
                   </div>
                 </div>
@@ -502,7 +502,7 @@ export default function InvoiceForm({
                   <button
                     type="button"
                     onClick={() => removeItem(idx)}
-                    className="text-sm text-red-600 hover:underline disabled:opacity-40"
+                    className="text-sm text-rose-300 hover:underline disabled:opacity-40"
                     disabled={items.length === 1}
                   >
                     Remove
@@ -520,11 +520,11 @@ export default function InvoiceForm({
           value={notes}
           onChange={(e) => setNotes(e.target.value)}
           rows={3}
-          className="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 text-sm"
+          className="mt-1 w-full rounded-md border border-white/10 bg-white/5 px-3 py-2 text-sm text-slate-100 placeholder:text-slate-400"
         />
       </div>
 
-      <div className="rounded-md border border-slate-200 bg-slate-50 p-4 text-sm">
+      <div className="rounded-md border border-white/10 bg-slate-900/50 p-4 text-sm">
         <div className="flex justify-between">
           <span>Subtotal</span>
           <span className="tabular-nums">{formatMoney(totals.subtotal, currency)}</span>
@@ -533,7 +533,7 @@ export default function InvoiceForm({
           <span>VAT ({Number(taxRate) || 0}%)</span>
           <span className="tabular-nums">{formatMoney(totals.tax, currency)}</span>
         </div>
-        <div className="mt-2 flex justify-between font-semibold text-slate-900">
+        <div className="mt-2 flex justify-between font-semibold text-slate-100">
           <span>Total</span>
           <span className="tabular-nums">{formatMoney(totals.total, currency)}</span>
         </div>
@@ -551,7 +551,7 @@ export default function InvoiceForm({
         ) : null}
         <Link
           href={`/${orgSlug}/invoices`}
-          className="text-sm text-slate-600 hover:text-slate-900"
+          className="text-sm text-slate-600 hover:text-slate-100"
         >
           Cancel
         </Link>
@@ -561,7 +561,7 @@ export default function InvoiceForm({
 
   if (!organizationName) {
     return (
-      <form action={formAction} className="space-y-6 rounded-lg border border-slate-200 bg-white p-6">
+      <form action={formAction} className="space-y-6 rounded-lg border border-white/10 bg-slate-900/60 p-6">
         <input type="hidden" name="payload" value={payload} />
         {messages}
         {sections}
@@ -573,7 +573,7 @@ export default function InvoiceForm({
     <form action={formAction} className="grid grid-cols-1 gap-8 lg:grid-cols-12">
       <input type="hidden" name="payload" value={payload} />
       {messages}
-      <div className="space-y-6 rounded-xl border border-slate-200 bg-white p-6 lg:col-span-6">
+      <div className="space-y-6 rounded-xl border border-white/10 bg-slate-900/60 p-6 lg:col-span-6">
         {sections}
       </div>
       <div className="lg:col-span-6">

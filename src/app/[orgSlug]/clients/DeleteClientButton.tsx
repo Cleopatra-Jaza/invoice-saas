@@ -26,11 +26,11 @@ export default function DeleteClientButton({
             if (res?.message) setMessage(res.message);
           });
         }}
-        className="text-sm text-red-600 hover:underline disabled:opacity-60"
+        className="text-sm text-rose-300 hover:underline disabled:opacity-60"
       >
         {pending ? "Deleting..." : "Delete"}
       </button>
-      {message ? <span className="text-xs text-red-600">{message}</span> : null}
+      {message ? <span className="text-xs text-rose-300">{message}</span> : null}
     </div>
   );
 }

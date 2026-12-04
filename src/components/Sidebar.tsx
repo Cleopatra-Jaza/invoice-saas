@@ -75,7 +75,7 @@ export default function Sidebar({
     <>
       {/* Mobile backdrop */}
       <div
-        className={`fixed inset-0 z-40 bg-slate-900/40 backdrop-blur-sm transition-opacity md:hidden ${
+        className={`fixed inset-0 z-40 bg-slate-950/70 backdrop-blur-sm transition-opacity md:hidden ${
           mobileOpen ? "opacity-100" : "pointer-events-none opacity-0"
         }`}
         onClick={onClose}
@@ -83,7 +83,7 @@ export default function Sidebar({
       />
 
       <aside
-        className={`fixed inset-y-0 left-0 z-50 flex w-64 flex-col border-r border-white/60 bg-white/75 backdrop-blur-md transition-transform duration-200 md:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-50 flex w-64 flex-col border-r border-white/10 bg-slate-900/60 backdrop-blur-xl transition-transform duration-200 md:translate-x-0 ${
           mobileOpen ? "translate-x-0" : "-translate-x-full"
         }`}
         aria-label="Primary"
@@ -95,7 +95,7 @@ export default function Sidebar({
           <button
             type="button"
             onClick={onClose}
-            className="rounded-md p-1.5 text-slate-600 hover:bg-slate-200/70 md:hidden"
+            className="rounded-md p-1.5 text-slate-300 hover:bg-white/10 md:hidden"
             aria-label="Close navigation"
           >
             <X className="h-5 w-5" />
@@ -107,16 +107,16 @@ export default function Sidebar({
           <button
             type="button"
             onClick={() => setSwitcherOpen((v) => !v)}
-            className="flex w-full items-center gap-2.5 rounded-xl border border-white/60 bg-white/75 px-3 py-2.5 text-left shadow-sm backdrop-blur-md transition hover:border-slate-300/70"
+            className="flex w-full items-center gap-2.5 rounded-xl border border-white/10 bg-white/5 px-3 py-2.5 text-left shadow-sm backdrop-blur-md transition hover:border-indigo-400/50"
             aria-haspopup="listbox"
             aria-expanded={switcherOpen}
           >
-            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-indigo-600 text-sm font-semibold text-white">
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-indigo-500 text-sm font-semibold text-white">
               {orgInitial}
             </span>
             <span className="min-w-0 flex-1">
-              <span className="block truncate text-sm font-semibold text-slate-900">{orgName}</span>
-              <span className="block truncate text-xs text-slate-500">Workspace</span>
+              <span className="block truncate text-sm font-semibold text-slate-100">{orgName}</span>
+              <span className="block truncate text-xs text-slate-400">Workspace</span>
             </span>
             <ChevronsUpDown className="h-4 w-4 shrink-0 text-slate-400" />
           </button>
@@ -124,7 +124,7 @@ export default function Sidebar({
           {switcherOpen ? (
             <div
               role="listbox"
-              className="absolute left-3 right-3 top-full z-10 mt-1 overflow-hidden rounded-xl border border-slate-200 bg-white p-1 shadow-lg"
+              className="absolute left-3 right-3 top-full z-10 mt-1 overflow-hidden rounded-xl border border-white/10 bg-slate-900/90 p-1 shadow-2xl backdrop-blur-xl"
             >
               {organizations.map((org) => {
                 const active = org.slug === orgSlug;
@@ -136,10 +136,12 @@ export default function Sidebar({
                     aria-selected={active}
                     onClick={() => switchOrg(org.slug)}
                     className={`flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left text-sm ${
-                      active ? "bg-indigo-50 text-indigo-700" : "text-slate-700 hover:bg-slate-100"
+                      active
+                        ? "bg-indigo-500/20 text-indigo-200"
+                        : "text-slate-300 hover:bg-white/10"
                     }`}
                   >
-                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-slate-100 text-xs font-semibold text-slate-700">
+                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-white/10 text-xs font-semibold text-slate-200">
                       {org.name.trim().charAt(0).toUpperCase() || "?"}
                     </span>
                     <span className="min-w-0 flex-1 truncate">{org.name}</span>
@@ -164,14 +166,16 @@ export default function Sidebar({
                 onClick={onClose}
                 className={`relative flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium transition ${
                   active
-                    ? "bg-white/90 text-indigo-700 shadow-sm backdrop-blur-md"
-                    : "text-slate-700 hover:bg-white/60 hover:text-slate-900"
+                    ? "bg-indigo-500/20 text-indigo-100 shadow-sm"
+                    : "text-slate-300 hover:bg-white/10 hover:text-white"
                 }`}
               >
                 {active ? (
-                  <span className="absolute left-0 top-1.5 bottom-1.5 w-1 rounded-full bg-indigo-500" />
+                  <span className="absolute left-0 top-1.5 bottom-1.5 w-1 rounded-full bg-indigo-400" />
                 ) : null}
-                <Icon className={`h-4 w-4 ${active ? "text-indigo-600" : "text-slate-500"}`} />
+                <Icon
+                  className={`h-4 w-4 ${active ? "text-indigo-300" : "text-slate-400"}`}
+                />
                 <span>{item.label}</span>
               </Link>
             );
@@ -179,14 +183,14 @@ export default function Sidebar({
         </nav>
 
         {/* User */}
-        <div className="border-t border-slate-200 p-3">
+        <div className="border-t border-white/10 p-3">
           <div className="mb-2 flex items-center gap-2.5 px-1">
-            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-slate-200 text-sm font-semibold text-slate-700">
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/10 text-sm font-semibold text-slate-200">
               {userName.trim().charAt(0).toUpperCase() || "?"}
             </span>
             <span className="min-w-0 flex-1">
-              <span className="block truncate text-sm font-medium text-slate-900">{userName}</span>
-              <span className="block text-xs text-slate-500">{role}</span>
+              <span className="block truncate text-sm font-medium text-slate-100">{userName}</span>
+              <span className="block text-xs text-slate-400">{role}</span>
             </span>
           </div>
           <SignOutButton />

@@ -3,42 +3,58 @@
 @tailwind utilities;
 
 :root {
-  --background: #f8fafc;
-  --foreground: #111827;
-  color-scheme: light;
+  --background: #020617;
+  --foreground: #f1f5f9;
+  color-scheme: dark;
 }
 
 html {
-  color-scheme: light;
+  color-scheme: dark;
 }
 
 body {
   color: var(--foreground);
   background: var(--background);
   font-family: Arial, Helvetica, sans-serif;
+  min-height: 100vh;
 }
 
 @layer base {
   body {
-    @apply bg-slate-50 text-gray-900;
+    @apply bg-slate-950 text-slate-100 antialiased;
+    background-image:
+      radial-gradient(60rem 60rem at 12% -10%, rgba(79, 70, 229, 0.18), transparent 60%),
+      radial-gradient(50rem 50rem at 100% 0%, rgba(139, 92, 246, 0.16), transparent 55%),
+      radial-gradient(40rem 40rem at 50% 120%, rgba(16, 185, 129, 0.08), transparent 60%);
+    background-attachment: fixed;
   }
 
   label {
-    @apply text-gray-800;
+    @apply text-slate-300;
   }
 
   th {
-    @apply text-gray-700;
+    @apply text-slate-300;
   }
 
   td {
-    @apply text-gray-900;
+    @apply text-slate-100;
   }
 
   input,
   textarea,
   select {
-    @apply border border-gray-300 bg-white text-gray-900 placeholder:text-gray-500;
+    @apply border border-white/10 bg-white/5 text-slate-100 placeholder:text-slate-400 focus:border-indigo-400;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply rounded-2xl border border-white/10 bg-slate-900/60 shadow-[0_8px_32px_rgba(0,0,0,0.4)] backdrop-blur-xl;
+  }
+
+  .glass-surface {
+    @apply border border-white/10 bg-slate-900/65 backdrop-blur-xl;
   }
 }
 
@@ -47,4 +63,3 @@ body {
     text-wrap: balance;
   }
 }
-

@@ -6,7 +6,7 @@ export const dynamic = "force-dynamic";
 
 const ACTION_STYLES: Record<string, string> = {
   INVOICE_CREATED: "border-indigo-200 bg-indigo-50 text-indigo-700",
-  INVOICE_SENT: "border-blue-200 bg-blue-50 text-blue-700",
+  INVOICE_SENT: "border-blue-200 bg-blue-50 text-blue-300",
   INVOICE_PAID: "border-emerald-200 bg-emerald-50 text-emerald-700",
   INVOICE_DELETED: "border-rose-200 bg-rose-50 text-rose-700",
   MEMBER_INVITED: "border-violet-200 bg-violet-50 text-violet-700",
@@ -46,30 +46,30 @@ export default async function ActivityPage({ params }: { params: { orgSlug: stri
   return (
     <div className="space-y-4">
       <div>
-        <h1 className="text-2xl font-semibold text-slate-900">Activity</h1>
+        <h1 className="text-2xl font-semibold text-slate-100">Activity</h1>
         <p className="mt-1 text-sm text-slate-600">
           Latest 50 audit events for {ctx.organization.name}.
         </p>
       </div>
 
       {events.length === 0 ? (
-        <div className="rounded-xl border border-dashed border-slate-300 bg-white p-10 text-center text-sm text-slate-600">
+        <div className="rounded-xl border border-dashed border-white/10 bg-slate-900/60 p-10 text-center text-sm text-slate-600">
           No activity recorded yet.
         </div>
       ) : (
-        <div className="overflow-hidden rounded-xl border border-slate-200/80 bg-white shadow-sm">
+        <div className="overflow-hidden rounded-xl border border-white/10/80 bg-slate-900/60 shadow-sm">
           <ul className="divide-y divide-slate-100">
             {events.map((event) => (
               <li key={event.id} className="flex items-start gap-3 px-5 py-3">
-                <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-slate-100 text-xs font-semibold text-slate-700">
+                <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/10 text-xs font-semibold text-slate-700">
                   {initials(event.actorName)}
                 </span>
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="text-sm font-medium text-slate-900">{event.actorName}</span>
+                    <span className="text-sm font-medium text-slate-100">{event.actorName}</span>
                     <span
                       className={`inline-flex rounded-full border px-2 py-0.5 text-xs font-medium ${
-                        ACTION_STYLES[event.action] ?? "border-slate-200 bg-slate-100 text-slate-700"
+                        ACTION_STYLES[event.action] ?? "border-white/10 bg-white/10 text-slate-700"
                       }`}
                     >
                       {event.action}

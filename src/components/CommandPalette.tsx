@@ -87,7 +87,7 @@ export default function CommandPalette({
       {open ? (
         <div className="fixed inset-0 z-50 flex items-start justify-center px-4 pt-[12vh]">
           <motion.div
-            className="absolute inset-0 bg-slate-900/40 backdrop-blur-sm"
+            className="absolute inset-0 bg-slate-950/70 backdrop-blur-sm"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -97,7 +97,7 @@ export default function CommandPalette({
           />
 
           <motion.div
-            className="relative w-full max-w-xl overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl"
+            className="relative w-full max-w-xl overflow-hidden rounded-2xl border border-white/10 bg-slate-900/80 shadow-2xl backdrop-blur-xl"
             initial={{ opacity: 0, scale: 0.97, y: -8 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.97, y: -8 }}
@@ -108,15 +108,15 @@ export default function CommandPalette({
           >
             <Command
               label="Command palette"
-              className="[&_[cmdk-input]]:h-12 [&_[cmdk-input]]:w-full [&_[cmdk-input]]:border-0 [&_[cmdk-input]]:bg-transparent [&_[cmdk-input]]:px-4 [&_[cmdk-input]]:text-sm [&_[cmdk-input]]:text-slate-900 [&_[cmdk-input]]:placeholder:text-slate-400 [&_[cmdk-input]]:focus:outline-none [&_[cmdk-list]]:max-h-[52vh] [&_[cmdk-list]]:overflow-y-auto [&_[cmdk-list]]:p-2 [&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:text-xs [&_[cmdk-group-heading]]:font-semibold [&_[cmdk-group-heading]]:uppercase [&_[cmdk-group-heading]]:tracking-wide [&_[cmdk-group-heading]]:text-slate-500 [&_[cmdk-item]]:flex [&_[cmdk-item]]:cursor-pointer [&_[cmdk-item]]:items-center [&_[cmdk-item]]:gap-2.5 [&_[cmdk-item]]:rounded-lg [&_[cmdk-item]]:px-2.5 [&_[cmdk-item]]:py-2 [&_[cmdk-item]]:text-sm [&_[cmdk-item]]:text-slate-700 [&_[cmdk-item][data-selected=true]]:bg-indigo-50 [&_[cmdk-item][data-selected=true]]:text-indigo-700"
+              className="[&_[cmdk-input]]:h-12 [&_[cmdk-input]]:w-full [&_[cmdk-input]]:border-0 [&_[cmdk-input]]:bg-transparent [&_[cmdk-input]]:px-4 [&_[cmdk-input]]:text-sm [&_[cmdk-input]]:text-slate-100 [&_[cmdk-input]]:placeholder:text-slate-400 [&_[cmdk-input]]:focus:outline-none [&_[cmdk-list]]:max-h-[52vh] [&_[cmdk-list]]:overflow-y-auto [&_[cmdk-list]]:p-2 [&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:text-xs [&_[cmdk-group-heading]]:font-semibold [&_[cmdk-group-heading]]:uppercase [&_[cmdk-group-heading]]:tracking-wide [&_[cmdk-group-heading]]:text-slate-400 [&_[cmdk-item]]:flex [&_[cmdk-item]]:cursor-pointer [&_[cmdk-item]]:items-center [&_[cmdk-item]]:gap-2.5 [&_[cmdk-item]]:rounded-lg [&_[cmdk-item]]:px-2.5 [&_[cmdk-item]]:py-2 [&_[cmdk-item]]:text-sm [&_[cmdk-item]]:text-slate-200 [&_[cmdk-item][data-selected=true]]:bg-indigo-500/20 [&_[cmdk-item][data-selected=true]]:text-indigo-100"
             >
-              <div className="flex items-center gap-2 border-b border-slate-200 px-4">
+              <div className="flex items-center gap-2 border-b border-white/10 px-4">
                 <Search className="h-4 w-4 shrink-0 text-slate-400" />
                 <Command.Input placeholder="Search clients, invoices, pages..." autoFocus />
               </div>
 
               <Command.List>
-                <Command.Empty className="px-4 py-8 text-center text-sm text-slate-500">
+                <Command.Empty className="px-4 py-8 text-center text-sm text-slate-400">
                   No results found.
                 </Command.Empty>
 
