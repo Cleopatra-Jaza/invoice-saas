@@ -173,12 +173,70 @@ export default function AiAssistantWidget({
         onClick={() => setOpen((v) => !v)}
         whileHover={{ scale: 1.05 }}
         whileTap={{ scale: 0.95 }}
-        className="fixed bottom-6 right-6 z-50 flex items-center gap-2 rounded-full bg-indigo-500 px-4 py-3 text-white shadow-lg shadow-indigo-500/30 transition hover:bg-indigo-400"
+        className="fixed bottom-6 right-6 z-50 flex items-center gap-2 rounded-full bg-gradient-to-br from-indigo-500/90 via-violet-600/90 to-fuchsia-600/80 backdrop-blur-xl border border-white/25 shadow-[0_0_25px_rgba(99,102,241,0.55)] px-3 py-2 text-white transition"
         aria-label={open ? "Close InvoiceFlow AI" : "Open InvoiceFlow AI"}
       >
-        {open ? <X className="h-5 w-5" /> : <Sparkles className="h-5 w-5" />}
+        {open ? <X className="h-5 w-5" /> : <AiAssistantAvatar className="h-5 w-5" />}
         <span className="text-sm font-semibold">{open ? "Close" : "Ask AI"}</span>
       </motion.button>
     </>
+  );
+}
+
+function AiAssistantAvatar({ className }: { className?: string }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      role="img"
+      aria-label="InvoiceFlow AI assistant"
+    >
+      <defs>
+        <linearGradient id="eyeGlow" x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0%" stopColor="#22D3EE" />
+          <stop offset="100%" stopColor="#818CF8" />
+        </linearGradient>
+      </defs>
+
+      {/* Antenna / crown accent */}
+      <path
+        d="M12 3c-0.3 0-0.55 0.2-0.65 0.5L11 4l-0.35 0.5c-0.1 0.3 0.35 0.5 0.65 0.5h1c0.3 0 0.55-0.2 0.65-0.5l0.35-0.5c0.1-0.3-0.35-0.5-0.65-0.5H12z"
+        stroke="#818CF8"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        fill="none"
+      />
+
+      {/* Left audio pod */}
+      <circle cx="8.5" cy="6.5" r="1.4" fill="#CBD5E1" stroke="#475569" strokeWidth="1" />
+      <circle cx="8.5" cy="6.5" r="0.5" fill="#475569" />
+      {/* Right audio pod */}
+      <circle cx="15.5" cy="6.5" r="1.4" fill="#CBD5E1" stroke="#475569" strokeWidth="1" />
+      <circle cx="15.5" cy="6.5" r="0.5" fill="#475569" />
+
+      {/* Head silhouette */}
+      <path
+        d="M12 7.5c-1.6 0-3 0.8-3 2.5v2c0 1.1 0.9 2 2 2h2c1.1 0 2-0.9 2-2v-2c0-1.7-1.4-2.5-3-2.5z"
+        fill="#E2E8F0"
+        stroke="#475569"
+        strokeWidth="1"
+      />
+
+      {/* Eyes with lashes */}
+      <path d="M9.5 6c-0.25 0-0.45 0.2-0.5 0.45L9 6.45c-0.05 0.25 0.2 0.45 0.45 0.45h0.1c0.25 0 0.45-0.2 0.5-0.45L10 5.55c0.05-0.25-0.2-0.45-0.5-0.45z" fill="#22D3EE" />
+      <path d="M9.5 6c-0.25 0-0.45 0.2-0.5 0.45L9 6.45c-0.05 0.25 0.2 0.45 0.45 0.45h0.1c0.25 0 0.45-0.2 0.5-0.45L10 5.55c0.05-0.25-0.2-0.45-0.5-0.45z" stroke="#0F172A" strokeWidth="1" strokeLinecap="round" fill="none" />
+      <circle cx="9.5" cy="5.95" r="0.18" fill="#0F172A" />
+      <path d="M14.5 6c0.25 0 0.45 0.2 0.5 0.45L15 6.45c0.05 0.25-0.2 0.45-0.45 0.45h-0.1c-0.25 0-0.45-0.2-0.5-0.45L14 5.55c-0.05-0.25 0.2-0.45 0.5-0.45z" fill="#22D3EE" />
+      <path d="M14.5 6c0.25 0 0.45 0.2 0.5 0.45L15 6.45c0.05 0.25-0.2 0.45-0.45 0.45h-0.1c-0.25 0-0.45-0.2-0.5-0.45L14 5.55c-0.05-0.25 0.2-0.45 0.5-0.45z" stroke="#0F172A" strokeWidth="1" strokeLinecap="round" fill="none" />
+      <circle cx="14.5" cy="5.95" r="0.18" fill="#0F172A" />
+      <path d="M8.7 5.6c0.15-0.3 0.5-0.5 0.8-0.5s0.65 0.2 0.8 0.5" stroke="#0F172A" strokeWidth="1" strokeLinecap="round" fill="none" />
+      <path d="M14.5 5.6c-0.15-0.3-0.5-0.5-0.8-0.5s-0.65 0.2-0.8 0.5" stroke="#0F172A" strokeWidth="1" strokeLinecap="round" fill="none" />
+
+      {/* Smile */}
+      <path d="M11.5 9c-0.3 0-0.6 0.2-0.8 0.5-0.1 0.15-0.1 0.35-0.1 0.5 0 0.4 0.5 0.8 1 0.8s1-0.4 1-0.8c0-0.15 0-0.35-0.1-0.5-0.2-0.3-0.5-0.5-0.8-0.5z" fill="#0F172A" />
+    </svg>
   );
 }

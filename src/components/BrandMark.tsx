@@ -31,7 +31,7 @@ export default function BrandMark({ className = "", showText = true }: BrandMark
         <rect x="13" y="22.2" width="4.4" height="1.8" rx="0.9" fill="#c7d2fe" />
       </svg>
       {showText ? (
-        <span className="text-base font-semibold tracking-tight text-slate-900">
+        <span className="text-base font-semibold tracking-tight text-white">
           InvoiceFlow
         </span>
       ) : null}
