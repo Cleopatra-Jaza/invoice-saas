@@ -169,27 +169,35 @@ export default function AiAssistantWidget({
       </AnimatePresence>
 
       <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end">
-        <motion.button
-          type="button"
-          onClick={() => setOpen((v) => !v)}
-          whileHover={{ scale: 1.08 }}
-          whileTap={{ scale: 0.95 }}
-          className="flex items-center justify-center w-16 h-16 rounded-full bg-slate-900/90 backdrop-blur-xl border ring-2 ring-indigo-400/70 shadow-[0_0_30px_rgba(139,92,246,0.65)] text-white transition relative"
-          aria-label={open ? "Close InvoiceFlow AI" : "Open InvoiceFlow AI"}
-        >
-          {open ? <X className="h-7 w-7" /> : <AiAssistantAvatar className="w-14 h-14" />}
-          <span className="absolute top-1 right-1 w-3.5 h-3.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(16,185,129,0.8)] animate-pulse" />
-        </motion.button>
-        {!open && (
-          <motion.div
-            initial={{ opacity: 0, y: 6 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 6 }}
-            className="mt-2 rounded-full border border-white/20 bg-white/5 px-3 py-1 text-xs font-medium text-slate-200 backdrop-blur-sm"
+        <div className="relative group">
+          <motion.button
+            type="button"
+            onClick={() => setOpen((v) => !v)}
+            animate={{ y: [0, -4, 0] }}
+            transition={{
+              repeat: Infinity,
+              ease: "easeInOut",
+              duration: 3,
+            }}
+            whileHover={{ scale: 1.08 }}
+            whileTap={{ scale: 0.95 }}
+            className="flex items-center justify-center w-16 h-16 rounded-full bg-slate-900/90 backdrop-blur-xl border ring-2 ring-indigo-400/70 shadow-[0_0_30px_rgba(139,92,246,0.65)] text-white transition relative"
+            aria-label={open ? "Close InvoiceFlow AI" : "Open InvoiceFlow AI"}
           >
-            Ask AI
-          </motion.div>
-        )}
+            {open ? <X className="h-7 w-7" /> : <AiAssistantAvatar className="w-14 h-14" />}
+            <span className="absolute top-1 right-1 w-3.5 h-3.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(16,185,129,0.8)] animate-pulse" />
+          </motion.button>
+          {!open && (
+            <motion.div
+              initial={{ opacity: 0, y: 4 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: 4 }}
+              className="absolute bottom-[110%] right-1/2 -translate-x-1/2 mb-2 rounded-full border border-white/20 bg-white/5 px-3 py-1 text-xs font-medium text-slate-200 backdrop-blur-sm whitespace-nowrap"
+            >
+              Need help with invoices?
+            </motion.div>
+          )}
+        </div>
       </div>
     </>
   );

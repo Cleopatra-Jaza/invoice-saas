@@ -7,7 +7,12 @@ import QuickDraftBar from "./QuickDraftBar";
 import RevenueChart from "./RevenueChart";
 import StatusDonut from "./StatusDonut";
 import { DollarSign, Clock, AlertTriangle, ChevronRight } from "lucide-react";
-import { AnimatedCounter, FadeInItem, FadeInStagger } from "@/components/MotionPrimitives";
+import {
+  AnimatedCurrencyNumber,
+  FadeInItem,
+  FadeInStagger,
+  SpotlightCard,
+} from "@/components/ui/MotionPrimitives";
 
 export const dynamic = "force-dynamic";
 
@@ -78,12 +83,12 @@ function KpiCard({
   delta: ReactNode;
 }) {
   return (
-    <div className="glass-card p-5">
+    <SpotlightCard>
       <div className="flex items-start justify-between gap-3">
         <div>
-          <p className="text-sm font-medium text-slate-600">{label}</p>
+          <p className="text-sm font-medium text-slate-400">{label}</p>
           <p className="mt-2 text-2xl font-semibold tabular-nums text-slate-100">
-            <AnimatedCounter value={value} currency={currency} />
+            <AnimatedCurrencyNumber value={value} currency={currency} />
           </p>
         </div>
         <span className={`flex h-10 w-10 items-center justify-center rounded-lg ${tint}`}>
@@ -92,9 +97,9 @@ function KpiCard({
       </div>
       <div className="mt-3 flex flex-wrap items-center gap-2">
         {delta}
-        <span className="text-xs text-slate-500">{caption}</span>
+        <span className="text-xs text-slate-400">{caption}</span>
       </div>
-    </div>
+    </SpotlightCard>
   );
 }
 
@@ -210,21 +215,25 @@ export default async function OrgDashboardPage({
           </FadeInStagger>
 
           <FadeInStagger className="grid gap-4 lg:grid-cols-12">
-            <FadeInItem className="glass-card p-5 lg:col-span-8">
-              <h2 className="text-sm font-semibold text-slate-100">Revenue last 6 months</h2>
-              <div className="mt-3">
-                <RevenueChart data={data.monthlyRevenue} currency={currency} />
-              </div>
+            <FadeInItem className="lg:col-span-8">
+              <SpotlightCard>
+                <h2 className="text-sm font-semibold text-slate-100">Revenue last 6 months</h2>
+                <div className="mt-3">
+                  <RevenueChart data={data.monthlyRevenue} currency={currency} />
+                </div>
+              </SpotlightCard>
             </FadeInItem>
-            <FadeInItem className="glass-card p-5 lg:col-span-4">
-              <h2 className="text-sm font-semibold text-slate-100">Invoice status</h2>
-              <div className="mt-3">
-                <StatusDonut data={data.statusBreakdown} currency={currency} />
-              </div>
+            <FadeInItem className="lg:col-span-4">
+              <SpotlightCard>
+                <h2 className="text-sm font-semibold text-slate-100">Invoice status</h2>
+                <div className="mt-3">
+                  <StatusDonut data={data.statusBreakdown} currency={currency} />
+                </div>
+              </SpotlightCard>
             </FadeInItem>
           </FadeInStagger>
 
-          <div className="glass-card">
+          <SpotlightCard>
             <div className="flex items-center justify-between border-b border-white/10 px-5 py-4">
               <h2 className="text-sm font-semibold text-slate-100">Recent invoices</h2>
               <Link
@@ -297,7 +306,7 @@ export default async function OrgDashboardPage({
                 </table>
               </div>
             )}
-          </div>
+          </SpotlightCard>
         </>
       )}
     </div>
