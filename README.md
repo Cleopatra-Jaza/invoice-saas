@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/hero.svg" alt="InvoiceFlow: draft, send and get paid" width="100%"></p>
+<p align="center"><img src="docs/hero-v2.svg" alt="InvoiceFlow: draft, send and get paid" width="100%"></p>
 
 # InvoiceFlow
 
@@ -25,6 +25,10 @@
 The demo workspace is **pre-seeded** and is a `PRO` organization, so it has no invoice limit. Sign in from `/login` using the **Try the demo** button (enabled when `NEXT_PUBLIC_DEMO_ENABLED=true`) or the credentials above.
 
 ---
+
+<p align="center"><img src="docs/flow.svg" alt="Client to payment workflow" width="100%"></p>
+
+<p align="center"><img src="docs/chart.svg" alt="Animated revenue chart, sample data" width="100%"></p>
 
 ## Screenshots
 
