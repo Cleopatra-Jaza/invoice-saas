@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/hero.svg" alt="InvoiceFlow: draft, send and get paid" width="100%"></p>
+
 # InvoiceFlow
 
 **A multi-tenant B2B invoicing SaaS — clients, projects, and invoices with PDF delivery, email, and Stripe payments in one workspace.**
@@ -87,6 +89,9 @@ The demo workspace is **pre-seeded** and is a `PRO` organization, so it has no i
 
 ---
 
+<details>
+<summary><b>Features</b></summary>
+
 ## Features
 
 **Multi-tenant workspaces**
@@ -134,6 +139,11 @@ The demo workspace is **pre-seeded** and is a `PRO` organization, so it has no i
 
 ---
 
+</details>
+
+<details>
+<summary><b>Tech stack</b></summary>
+
 ## Tech stack
 
 | Layer | Technology |
@@ -153,6 +163,11 @@ The demo workspace is **pre-seeded** and is a `PRO` organization, so it has no i
 | Quality gates | GitHub Actions CI (`tsc --noEmit`, ESLint, Vitest, production `next build`) |
 
 ---
+
+</details>
+
+<details>
+<summary><b>Architecture</b></summary>
 
 ## Architecture
 
@@ -215,6 +230,11 @@ erDiagram
 
 ---
 
+</details>
+
+<details>
+<summary><b>Security and tenant isolation</b></summary>
+
 ## Security and tenant isolation
 
 - **Membership-based tenant resolution.** `requireOrg(orgSlug)` looks up `Membership` for the current session user and the slug. No membership means `404`; no session means redirect to login.
@@ -228,6 +248,11 @@ erDiagram
 - **Passwords and tokens.** Passwords are hashed with bcrypt (cost 12); secrets live in environment variables and are never committed.
 
 ---
+
+</details>
+
+<details>
+<summary><b>Local setup</b></summary>
 
 ## Local setup
 
@@ -289,6 +314,11 @@ Copy the printed signing secret into `STRIPE_WEBHOOK_SECRET` and restart the dev
 
 ---
 
+</details>
+
+<details>
+<summary><b>Deployment (Vercel + Neon)</b></summary>
+
 ## Deployment (Vercel + Neon)
 
 1. **Database.** Create a Neon project and copy both connection strings: the pooled URL (host contains `-pooler`) for `DATABASE_URL`, and the direct URL for `DIRECT_URL`.
@@ -300,6 +330,11 @@ Copy the printed signing secret into `STRIPE_WEBHOOK_SECRET` and restart the dev
 
 ---
 
+</details>
+
+<details>
+<summary><b>Future improvements</b></summary>
+
 ## Future improvements
 
 - **Organization slug rename** with redirects from the previous slug.
@@ -307,6 +342,11 @@ Copy the printed signing secret into `STRIPE_WEBHOOK_SECRET` and restart the dev
 - **Rate limiting** on auth, public invoice, and checkout endpoints.
 
 ---
+
+</details>
+
+<details>
+<summary><b>Author</b></summary>
 
 ## Author
 
@@ -316,3 +356,6 @@ Copy the printed signing secret into `STRIPE_WEBHOOK_SECRET` and restart the dev
 - GitHub: https://github.com/Cleopatra-Jaza
 
 Contributions, issues, and feedback are welcome.
+
+</details>
+
